@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The atoms of arithmetic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+body{--story:var(--blue)}
+.sieve{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+@media(max-width:640px){.sieve{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.cell{aspect-ratio:1;display:grid;place-items:center;font:500 13px 'Instrument Sans',sans-serif;border-radius:3px;background:var(--panel);border:1px solid var(--line);transition:background .35s,color .35s;font-variant-numeric:tabular-nums}
+.cell.x{color:color-mix(in srgb,var(--ink) 45%,transparent);text-decoration:line-through}
+.cell.p{background:var(--ink);color:var(--bg);font-weight:700;border-color:var(--ink)}
+.cell.one{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:14px;justify-content:center}
+</style>
+</head>
+<body>
+<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">The atoms of arithmetic</span><a href="pi.html">Back to the start: Chasing π →</a><span class="progress"></span></nav>
+
+<header class="hero t-paper gut">
+  <div class="hero-in">
+    <div>
+      <h1>The atoms of arithmetic</h1>
+      <p class="dek">Every whole number is built from primes. One at a time they look random, but lay them out on a spiral and patterns appear, some of them drawn by π.</p>
+      <p class="meta">5 chapters · about 12 minutes</p>
+      <ul class="toc">
+        <li><a href="#sieve">Sifting for primes</a></li>
+        <li><a href="#forever">They never run out</a></li>
+        <li><a href="#ulam">A doodle in a boring meeting</a></li>
+        <li><a href="#polar">Spirals drawn by π</a></li>
+        <li><a href="#open">What nobody knows yet</a></li>
+      </ul>
+    </div>
+    <div class="fig" data-cover="primes"><canvas></canvas></div>
+  </div>
+</header>
+
+<section class="ch gut" id="sieve">
+  <div class="prose">
+    <p class="when">Alexandria, about 240 BC</p>
+    <h2>Sifting for primes</h2>
+    <p class="dc">A prime is a number that can't be split into smaller whole factors: 2, 3, 5, 7, 11, 13 … Every other number is built by multiplying primes together, the way molecules are built from atoms. 60 is 2 × 2 × 3 × 5, and there is no other way to build it.</p>
+    <p>Eratosthenes, the librarian who also measured the size of the Earth, found a simple way to sift them out. Take the first number that isn't crossed out. It's prime. Cross out all its multiples. Repeat.</p>
+  </div>
+  <figure class="fb" id="f-sieve">
+    <div class="sieve" id="sv-grid"></div>
+    <div class="ctl">
+      <button class="btn" id="sv-next">Cross out the next prime's multiples</button>
+      <button class="btn" id="sv-all">Finish</button>
+      <button class="btn" id="sv-reset">Start over</button>
+      <span class="lab" id="sv-status"></span>
+    </div>
+    <figcaption>Crossed-out numbers are coloured by the prime that removed them: <span class="sw" style="background:var(--blue)"></span>2 <span class="sw" style="background:var(--yellow)"></span>3 <span class="sw" style="background:var(--red)"></span>5 <span class="sw" style="background:color-mix(in srgb,var(--ink) 40%,var(--panel))"></span>7 and up. Black squares are primes.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Notice the stripes: multiples of 2 make columns, multiples of 3 make diagonals. And notice that you can stop early. Once you pass 14, every number up to 200 that survives is prime, because any composite number up to 200 has a factor no bigger than √200.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="forever">
+  <div class="prose">
+    <p class="when">Euclid, about 300 BC</p>
+    <h2>They never run out</h2>
+    <p class="dc">Do the primes ever stop? Euclid's answer is one of the oldest proofs in mathematics. Suppose you had a list of all the primes. Multiply them together and add 1. The result can't be divided by any prime on your list; there's always a remainder of 1. So either it is a new prime, or it is built from primes you missed. Either way, your list was incomplete.</p>
+    <p>But they do get rarer. Below 100, a quarter of all numbers are prime. Below a million, fewer than 8 in 100.</p>
+  </div>
+  <figure class="fb" id="f-thin">
+    <div class="fig" style="height:320px"><svg></svg></div>
+    <figcaption>Share of numbers below N that are prime (red), and the prediction 1 ÷ ln N (dashed blue). The horizontal axis is logarithmic.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Around 1792, a 15-year-old Carl Friedrich Gauss studied tables of primes and guessed the rule: near a number N, about one number in every ln N is prime. It took another century to prove it. The rule tells you how many primes there are, but nothing about where each one will appear.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="ulam">
+  <div class="prose">
+    <p class="when">Los Alamos, 1963</p>
+    <h2>A doodle in a boring meeting</h2>
+    <p class="dc">Stanisław Ulam, a mathematician who had worked on the first nuclear weapons, was stuck in a long and dull talk. He started doodling: he wrote 1 in the middle of a page, then 2, 3, 4 … spiralling outwards in a square, and circled the primes.</p>
+    <p>He expected a random scatter. Instead the primes clustered on diagonal lines. Point at a square to see its number.</p>
+  </div>
+  <figure class="fb" id="f-ulam">
+    <div class="fig" style="height:min(560px,90vw)"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab" id="ul-sl"></span>
+      <input type="range" id="ul-v" min="0" max="1000" value="250" aria-label="Spiral size">
+      <span class="lab mono" id="ul-hover" style="min-width:12em">Point at a square</span>
+    </div>
+    <figcaption>Primes in an Ulam spiral. <span class="sw" style="background:var(--red)"></span>one more than a multiple of 6, <span class="sw" style="background:var(--blue)"></span>one less. Every prime above 3 is one or the other.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>The diagonals come from formulas like n² + n + 41, which Euler noticed in 1772 produces primes for every n from 0 to 39. Such formulas trace diagonal lines in the spiral, and some are much richer in primes than chance would suggest. Why some are richer than others is still not fully understood.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="polar">
+  <div class="prose">
+    <p class="when">A picture that went viral in 2019</p>
+    <h2>Spirals drawn by π</h2>
+    <p class="dc">Here is another way to draw them. Put each prime p at distance p from the centre, at an angle of p radians. A radian is the angle you get when you walk one radius around a circle's edge, so a full turn is 2π radians, about 6.28.</p>
+    <p>Zoom out slowly and watch the picture change.</p>
+  </div>
+  <figure class="fb" id="f-polar">
+    <div class="split">
+      <div class="fig" style="height:min(560px,92vw);background:var(--panel);border:1px solid var(--line)"><canvas></canvas></div>
+      <div class="side">
+        <div class="ctl" id="po-pre">
+          <button class="btn" data-z="2.9">6 spirals</button>
+          <button class="btn on" data-z="4.3">44 spirals</button>
+          <button class="btn" data-z="5.95">280 rays</button>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="po-sl"></span>
+          <input type="range" id="po-v" min="200" max="600" value="430" step="1" aria-label="Zoom">
+        </div>
+        <div class="ctl"><button class="btn" id="po-play">Zoom slowly</button></div>
+        <div class="read"><div><span class="k">Primes drawn</span><span class="mono v big" id="po-count"></span></div></div>
+      </div>
+    </div>
+    <figcaption>Each dot is a prime p, placed at distance p and angle p radians.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>The spirals aren't really about primes at all; they're about π. Six radians is almost a full turn, so each step of 6 lands just short of where it started, curling into 6 spirals. 44 radians is almost exactly 7 turns, because 44/7 is close to 2π. That gives 44 spirals. Further out, 710 radians is almost exactly 113 turns (710/113 is extremely close to 2π), and the spirals straighten into rays.</p>
+    <p>The primes only decide which arms are filled. Most of the 44 spirals are empty because their numbers share a factor with 44. Of the 710 rays, only the 280 whose numbers share no factor with 710 contain primes. Patterns in primes and patterns in π, tangled together.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="open">
+  <div class="prose">
+    <p class="when">Still unsolved</p>
+    <h2>What nobody knows yet</h2>
+    <p class="dc">For all we've learned, primes keep their deepest secrets. Are there infinitely many twin primes, pairs like 11 and 13 or 17 and 19 that differ by 2? Nobody knows. In 2013, Yitang Zhang proved that some gap under 70 million repeats forever; collaborators have since brought that down to 246. Nobody has reached 2.</p>
+    <p>The Riemann hypothesis, posed in 1859, would tell us exactly how far the primes can stray from Gauss's rule. There is a million-dollar prize for proving it.</p>
+    <p>Meanwhile, the hunt for big primes goes on. The largest known one, found in October 2024 by Luke Durant using thousands of graphics cards, is 2<sup>136,279,841</sup> − 1. It has 41,024,320 digits.</p>
+    <p class="pull">Every time you buy something online, your card number is protected by the difficulty of splitting a huge number back into its two prime atoms.</p>
+    <p>The atoms of arithmetic turned out to be the locks of the internet, and they're still full of patterns nobody can explain.</p>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:20px 48px">
+  <a class="next t-red" href="pi.html">
+    <div class="ct"><span>Read another</span><h2>Chasing π</h2><p>Four thousand years of people trying to pin down one number.</p></div>
+    <div class="fig" data-cover="pi"><canvas></canvas></div>
+  </a>
+</section>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script>
+{
+const {$,$$,TAU,reduce,P,rgba,fmt,fit,reg,playBtn,svgT}=MV;
+const {comp,primes}=MV.sieve(1000000);
+const colOf=p=>p<5?P.yellow:(p%6===1?P.red:P.blue);
+
+/* sieve */
+try{
+const NN=200,grid=$("#sv-grid");
+grid.innerHTML=Array.from({length:NN},(_,i)=>`<span class="cell${i===0?' one':''}" id="c${i+1}">${i+1}</span>`).join('');
+const fc={2:'var(--blue)',3:'var(--yellow)',5:'var(--red)'};
+let fac,isP,cur;
+const status=t=>$('#sv-status').textContent=t;
+const reset=()=>{fac=new Int16Array(NN+1);isP=new Uint8Array(NN+1);cur=1;for(let i=2;i<=NN;i++){const c=$('#c'+i);c.className='cell';c.style.background='';c.style.transitionDelay='0s'}status('')};
+const left=()=>{let k=0;for(let i=2;i<=NN;i++)if(!fac[i]&&!isP[i])k++;return k};
+const finish=()=>{for(let i=2;i<=NN;i++)if(!fac[i]&&!isP[i]){isP[i]=1;const c=$('#c'+i);c.style.transitionDelay=(reduce?0:i*3)+'ms';c.classList.add('p')}cur=NN;let k=0;for(let i=2;i<=NN;i++)k+=isP[i];status(`Done: ${k} primes below ${NN}`)};
+const next=()=>{let p=cur+1;while(p<=NN&&(fac[p]||isP[p]))p++;if(p>NN||p*p>NN){finish();return}
+  cur=p;isP[p]=1;const pc=$('#c'+p);pc.style.transitionDelay='0s';pc.classList.add('p');let d=0;
+  for(let m=2*p;m<=NN;m+=p){if(fac[m])continue;fac[m]=p;const c=$('#c'+m);c.style.transitionDelay=(reduce?0:d++*25)+'ms';c.classList.add('x');c.style.background=fc[p]?`color-mix(in srgb,${fc[p]} 45%,var(--panel))`:'color-mix(in srgb,var(--ink) 22%,var(--panel))'}
+  status(`Crossed out multiples of ${p}. ${left()} numbers not yet decided.`)};
+reset();next();next();
+$('#sv-next').onclick=next;$('#sv-all').onclick=()=>{let g=0;while(cur<NN&&g++<20)next()};$('#sv-reset').onclick=reset;
+}catch(e){console.error(e)}
+
+/* thinning */
+try{
+const svg=$('#f-thin svg'),box=svg.parentElement;
+const cnt=new Uint32Array(1000001);for(let i=2,k=0;i<=1000000;i++){if(!comp[i])k++;cnt[i]=k}
+reg({box,draw(){const W=box.clientWidth,H=box.clientHeight,m={l:44,r:20,t:16,b:30},X=l=>m.l+(l-1)/5*(W-m.l-m.r),Y=v=>m.t+(1-v/0.45)*(H-m.t-m.b);
+  let h='';for(const v of [0,0.1,0.2,0.3,0.4])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+svgT(m.l-6,Y(v)+4,(v*100)+'%','end','var(--mute)');
+  ['10','100','1,000','10k','100k','1M'].forEach((t,i)=>{if(W<480&&i%2)return;h+=svgT(X(i+1),H-8,t,'middle','var(--mute)')});
+  let a='',b='';for(let i=0;i<=250;i++){const l=1+i/50,N=Math.round(10**l);a+=(i?'L':'M')+X(l).toFixed(1)+','+Y(cnt[N]/N).toFixed(1);b+=(i?'L':'M')+X(l).toFixed(1)+','+Y(1/Math.log(N)).toFixed(1)}
+  h+=`<path d="${b}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/><path d="${a}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+  [[2,'25%'],[6,'7.8%']].forEach(([l,t])=>{const N=10**l,v=cnt[N]/N;h+=`<circle cx="${X(l)}" cy="${Y(v)}" r="5" fill="var(--red)"/>`+svgT(X(l)+(l>5?-8:8),Y(v)-10,t+' below '+fmt(N),l>5?'end':'start','var(--ink)','font-weight="600" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"')});
+  svg.innerHTML=h}});
+}catch(e){console.error(e)}
+
+/* Ulam */
+try{
+const box=$('#f-ulam .fig'),cv=$('canvas',box),sl=$('#ul-v');
+const SM=301,UN=SM*SM,ux=new Int16Array(UN+1),uy=new Int16Array(UN+1),gm=new Int32Array(UN);
+{let x=0,y=0,n=1,step=1,d=0;const dx=[1,0,-1,0],dy=[0,-1,0,1];gm[150*SM+150]=1;while(n<UN){for(let r=0;r<2;r++){for(let i=0;i<step&&n<UN;i++){x+=dx[d];y+=dy[d];n++;ux[n]=x;uy[n]=y;gm[(y+150)*SM+x+150]=n}d=(d+1)%4}step++}}
+const smallest=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return i;return n};
+const o={box,v:250,size(){const s=Math.round(11+this.v/1000*290);return s%2?s:s+1},draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);const z=this.size(),cell=Math.min(W,H)/z,sq=Math.max(1,cell*0.86),cx=W/2,cy=H/2;this.cell=cell;
+  for(let n=2;n<=z*z;n++)if(!comp[n]){c.fillStyle=colOf(n);c.fillRect(cx+ux[n]*cell-sq/2,cy+uy[n]*cell-sq/2,sq,sq)}
+  if(cell>14){c.fillStyle=P.mute;c.font=`${Math.min(13,cell*0.42)}px Instrument Sans,sans-serif`;c.textAlign='center';c.textBaseline='middle';for(let n=1;n<=z*z;n++){c.fillStyle=comp[n]?P.mute:'#fff';c.fillText(n,cx+ux[n]*cell,cy+uy[n]*cell)}}
+  c.strokeStyle=P.ink;c.lineWidth=1.5;c.strokeRect(cx-cell/2,cy-cell/2,cell,cell);
+  $('#ul-sl').innerHTML=`<b>${z}×${z}</b> spiral`;sl.value=this.v}};
+reg(o);sl.oninput=()=>{o.v=+sl.value;o.draw()};
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=Math.round((e.clientX-r.left-r.width/2)/o.cell),y=Math.round((e.clientY-r.top-r.height/2)/o.cell),h=(o.size()-1)/2;
+  if(Math.abs(x)>h||Math.abs(y)>h)return;const n=gm[(y+150)*SM+x+150];if(!n)return;const sf=smallest(n);$('#ul-hover').innerHTML=n<2?'1 is neither prime nor composite':sf===n?`<b>${fmt(n)}</b> is prime`:`${fmt(n)} = ${sf} × ${fmt(n/sf)}`});
+}catch(e){console.error(e)}
+
+/* polar */
+try{
+const box=$('#f-polar .fig'),cv=$('canvas',box),sl=$('#po-v'),pre=$$('#po-pre .btn');
+const o={box,v:430,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);const z=Math.round(10**(this.v/100)),R=Math.min(W,H)/2-6,k=R/z,d=Math.max(1.3,Math.min(7,k*0.9)),cx=W/2,cy=H/2;let n=0;
+  for(const p of primes){if(p>z)break;c.fillStyle=colOf(p);if(d>3){c.beginPath();c.arc(cx+p*Math.cos(p)*k,cy-p*Math.sin(p)*k,d/2,0,TAU);c.fill()}else c.fillRect(cx+p*Math.cos(p)*k-d/2,cy-p*Math.sin(p)*k-d/2,d,d);n++}
+  $('#po-sl').innerHTML=`primes up to <b>${fmt(z)}</b>`;$('#po-count').textContent=fmt(n);sl.value=this.v},
+tick(dt){this.v+=dt*0.012;if(this.v>=600){this.v=600;this.setPlay(false)}this.draw()},onPlay(){if(this.v>=599)this.v=200}};
+reg(o);sl.oninput=()=>{o.v=+sl.value;pre.forEach(b=>b.classList.remove('on'));o.draw()};
+pre.forEach(b=>b.onclick=()=>{o.setPlay(false);o.v=+b.dataset.z*100;pre.forEach(x=>x.classList.toggle('on',x===b));o.draw()});
+playBtn($('#po-play'),o,'Zoom slowly','Pause');
+}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>

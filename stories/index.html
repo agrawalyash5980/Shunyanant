@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stories · Shunyanant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+.lib-head{padding-block:clamp(32px,6vw,72px) clamp(24px,4vw,40px)}
+.lib-head .in{max-width:1240px;margin:0 auto;display:grid;gap:16px 48px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:900px){.lib-head .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lib-head h1{font-size:clamp(52px,8vw,96px);line-height:.95}
+.lib-head p{margin:0;font:20px/1.55 'Libre Caslon Text',Georgia,serif;max-width:40ch}
+.shelf{max-width:1240px;margin:0 auto;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);padding-bottom:48px}
+@media(min-width:760px){.shelf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat{grid-column:1/-1}}
+.card{display:grid;grid-template-rows:auto 1fr;text-decoration:none;border-radius:8px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .fig{height:280px}
+.card .ct{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.card h2{font-size:clamp(32px,3.6vw,42px)}
+.card p{margin:0;font:17px/1.5 'Libre Caslon Text',Georgia,serif;max-width:44ch}
+.card .m{font-size:14px;opacity:.85;margin-top:auto;padding-top:8px}
+@media(min-width:760px){.feat{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto}.feat .fig{height:420px;order:2}.feat .ct{justify-content:center;padding:40px}.feat h2{font-size:clamp(44px,5.4vw,66px)}.feat p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar gut"><a href="../index.html">← Shunyanant</a><span class="now">Stories</span><span></span></nav>
+<header class="lib-head gut">
+  <div class="in">
+    <h1>Number stories</h1>
+    <p>Five short stories about the numbers and patterns hiding in circles, flowers, money and primes. Each one is a chapter-by-chapter read with drawings you can play with.</p>
+  </div>
+</header>
+
+<main class="shelf gut">
+  <a class="card feat t-red" href="pi.html">
+    <div class="fig" data-cover="pi"><canvas></canvas></div>
+    <div class="ct">
+      <h2>Chasing π</h2>
+      <p>Four thousand years of people trying to pin down one number, from wheels and polygons to darts, infinite sums and 300 trillion digits.</p>
+      <span class="m">7 chapters · about 15 minutes</span>
+    </div>
+  </a>
+  <a class="card t-blue" href="fourier.html">
+    <div class="fig" data-cover="fourier"><canvas></canvas></div>
+    <div class="ct">
+      <h2>Drawing with circles</h2>
+      <p>How spinning wheels stacked on spinning wheels can draw anything at all, even a doodle you make yourself.</p>
+      <span class="m">5 chapters · about 10 minutes</span>
+    </div>
+  </a>
+  <a class="card t-yel" href="sunflower.html">
+    <div class="fig" data-cover="sunflower"><canvas></canvas></div>
+    <div class="ct">
+      <h2>The most irrational number</h2>
+      <p>Rabbits, ratios and a sunflower's packing problem, and why the answer is a number that refuses to be a fraction.</p>
+      <span class="m">5 chapters · about 10 minutes</span>
+    </div>
+  </a>
+  <a class="card t-ink" href="e.html">
+    <div class="fig" data-cover="e"><canvas></canvas></div>
+    <div class="ct">
+      <h2>The bank that paid too much</h2>
+      <p>A 17th-century question about interest uncovers e, the number behind growth, chance and lost hats.</p>
+      <span class="m">5 chapters · about 12 minutes</span>
+    </div>
+  </a>
+  <a class="card t-paper" href="primes.html">
+    <div class="fig" data-cover="primes"><canvas></canvas></div>
+    <div class="ct">
+      <h2>The atoms of arithmetic</h2>
+      <p>Primes look random one at a time. Laid out on spirals, they show stripes, curves and rays that come straight from π.</p>
+      <span class="m">5 chapters · about 12 minutes</span>
+    </div>
+  </a>
+</main>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="../index.html">Shunyanant</a> · More stories, and a playground for your own functions, are on the way.</div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+
+</body>
+</html>

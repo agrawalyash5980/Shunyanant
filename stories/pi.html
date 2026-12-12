@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chasing π</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+body{--story:var(--red)}
+.race-rows .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.race-rows .f{font-size:14px;color:var(--mute)}
+.race-rows .nm{font-weight:600}
+.race-rows .nm small{font-weight:400;color:var(--mute);font-size:13px;margin-left:4px}
+.tl .r{display:grid;grid-template-columns:5.5em minmax(0,14em) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.tl .y{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .who{font-size:15px}.tl .who small{display:block;color:var(--mute);font-size:13px}
+.tl .bw{display:flex;align-items:center;gap:10px}
+.tl .bar{height:22px;background:var(--red);border-radius:2px;overflow:hidden;white-space:nowrap;color:#fff;font:13px/22px 'JetBrains Mono',monospace;padding-left:6px;flex:none;min-width:6px}
+.tl .n{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.need .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,10em);gap:4px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.need .nm{font-size:15px}.need .nm small{display:block;color:var(--mute);font-size:13px}
+.need .track{height:16px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:2px;position:relative}
+.need .fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:2px;transition:width .25s}
+.need .val{font-size:14px;white-space:nowrap}.need .val small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:600px){.race-rows .r{grid-template-columns:minmax(0,1fr) auto}.race-rows .f{grid-column:1/-1;order:3}.tl .r{grid-template-columns:4.6em minmax(0,1fr)}.tl .bw{grid-column:1/-1}.need .r{grid-template-columns:minmax(0,1fr) auto}.need .track{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">Chasing π</span><a href="fourier.html">Next: Drawing with circles →</a><span class="progress"></span></nav>
+
+<header class="hero t-red gut">
+  <div class="hero-in">
+    <div>
+      <h1>Chasing π</h1>
+      <p class="dek">One number hides inside every circle ever drawn. People have chased its digits for four thousand years, and the chase has never ended.</p>
+      <p class="meta">7 chapters · about 15 minutes</p>
+      <ul class="toc">
+        <li><a href="#wheel">The number inside every wheel</a></li>
+        <li><a href="#guesses">Good-enough guesses</a></li>
+        <li><a href="#archimedes">Archimedes builds a trap</a></li>
+        <li><a href="#series">Infinity takes over</a></li>
+        <li><a href="#darts">π by pure chance</a></li>
+        <li><a href="#hunters">The digit hunters</a></li>
+        <li><a href="#enough">How much π is enough?</a></li>
+      </ul>
+    </div>
+    <div class="fig" data-cover="pi"><canvas></canvas></div>
+  </div>
+</header>
+
+<section class="ch gut" id="wheel">
+  <div class="prose">
+    <p class="when">Any wheel, any time</p>
+    <h2>The number inside every wheel</h2>
+    <p class="dc">Take a wheel and mark the spot where it touches the ground. Roll it forward exactly one turn, until the mark comes back down. How far did it travel?</p>
+    <p>Measure that distance with the wheel's own width, its diameter. It fits three times, and then there is a little bit left over. Not a half, not a quarter: about 0.14 of a diameter.</p>
+  </div>
+  <figure class="fb" id="f-wheel">
+    <div class="fig" style="height:300px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab">Rolled <b id="wheel-l">0.62</b> of a turn</span>
+      <input type="range" id="wheel-u" min="0" max="1000" value="620" aria-label="How far the wheel has rolled">
+      <button class="btn" id="wheel-play">Roll it</button>
+    </div>
+    <figcaption>The red line is the wheel's rim, laid flat as it rolls. The blue bar is its diameter. Ticks on the ground are one diameter apart.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Here is the strange part. A coin, a bicycle wheel, the orbit of the Moon: every circle gives the same leftover. That ratio, rim divided by width, is the same number for all of them. We call it π.</p>
+    <p>And that little leftover can never be written down exactly. Its digits go on forever without falling into a repeating pattern. That was proved only in 1761. Long before anyone knew it, people were already trying to pin it down.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="guesses">
+  <div class="prose">
+    <p class="when">1900 BC to AD 480</p>
+    <h2>Good-enough guesses</h2>
+    <p class="dc">Builders and surveyors needed π long before mathematicians did. A Babylonian clay tablet uses 3⅛. An Egyptian scribe named Ahmes worked with a value close to 3.16. One verse in the Bible describes a round basin ten cubits across and thirty around, which makes π exactly 3.</p>
+    <p>From far away these all look close. Zoom in on the number line and watch them fall away, one by one, until only the best survive.</p>
+  </div>
+  <figure class="fb" id="f-guess">
+    <div class="fig" style="height:260px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab">Zoom <b id="guess-zl">×1</b></span>
+      <input type="range" id="guess-z" min="0" max="500" value="0" aria-label="Zoom level">
+      <button class="btn" id="guess-play">Zoom in</button>
+    </div>
+    <figcaption>The red line is the true value of π. Guesses that drift off the edge are listed by the arrows at the sides.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>The clear winner is a Chinese astronomer, Zu Chongzhi, around AD 480. His fraction 355/113 is right to six decimal places. Nobody in the world did better for almost a thousand years. How could anyone get so close, with no calculator? The trick came from Greece, seven centuries earlier.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="archimedes">
+  <div class="prose">
+    <p class="when">Syracuse, about 250 BC</p>
+    <h2>Archimedes builds a trap</h2>
+    <p class="dc">Archimedes could not measure a curved edge precisely. But he could measure straight lines. So he drew a polygon inside the circle and another outside it. The circle's rim must be longer than the inner polygon's edge and shorter than the outer one's.</p>
+    <p>A hexagon gives a loose trap: π is somewhere between 3 and 3.46. Double the sides, and the trap tightens. Try it.</p>
+  </div>
+  <figure class="fb" id="f-arch">
+    <div class="fig" style="height:440px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab"><b id="arch-nl">6</b> sides</span>
+      <input type="range" id="arch-n" min="3" max="192" value="6" aria-label="Number of sides">
+    </div>
+    <div class="ctl">
+      <button class="btn" data-n="6">Hexagon</button>
+      <button class="btn" id="arch-dbl">Double the sides</button>
+      <button class="btn" data-n="96">Archimedes' 96</button>
+      <button class="btn" id="arch-play">Play</button>
+    </div>
+    <div class="read">
+      <div><span class="k"><span class="sw" style="background:var(--red)"></span>π is more than</span><span class="mono v" id="arch-lo"></span></div>
+      <div><span class="k"><span class="sw" style="background:var(--blue)"></span>π is less than</span><span class="mono v" id="arch-hi"></span></div>
+      <div><span class="k">Width of the trap</span><span class="mono v" id="arch-gap"></span></div>
+    </div>
+    <figcaption>The round lens magnifies the thin sliver between the two polygons. Bold digits are already correct.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Archimedes doubled four times, from 6 sides to 96, working every square root by hand. He proved that π lies between 3 10/71 and 3 1/7, which is 22/7. That is why so many schoolbooks still say π is "about 22/7".</p>
+    <p class="pull">For eighteen centuries, chasing π meant one thing: more sides.</p>
+    <p>In 1610 the Dutch mathematician Ludolph van Ceulen spent most of his life on a polygon with 2⁶² sides and got 35 digits. They were carved on his tombstone. Then someone found a much faster road.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="series">
+  <div class="prose">
+    <p class="when">Kerala, India, about 1400</p>
+    <h2>Infinity takes over</h2>
+    <p class="dc">In southern India, Madhava of Sangamagrama found something astonishing: π can be built from an endless sum of simple fractions. Europe rediscovered the same sum 270 years later and named it after Leibniz:</p>
+    <p style="text-align:center;font-size:22px">π = 4 × (1 − ⅓ + ⅕ − ⅐ + ⅑ − …)</p>
+    <p>It is beautiful, and terribly slow. Other mathematicians found faster sums. Here are five of them in a race. Slide the number of terms, or press play.</p>
+  </div>
+  <figure class="fb" id="f-race">
+    <div class="fig" style="height:330px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab"><b id="race-nl">1,000</b> terms</span>
+      <input type="range" id="race-v" min="0" max="1000" value="600" aria-label="Number of terms">
+      <button class="btn" id="race-play">Play the race</button>
+    </div>
+    <div class="race-rows" id="race-rows"></div>
+    <figcaption>The height of each line is how many correct decimal digits the sum has reached. A computer's ordinary number holds about 15 digits, so the lines stop there.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Leibniz's sum needs hundreds of terms just to hold on to 3.14. John Machin's formula from 1706 gets more than one new digit with every term. He used it to calculate 100 digits by hand.</p>
+    <p>And then there is Srinivasa Ramanujan. In 1914, a self-taught clerk from Madras published formulas that seemed to come from nowhere. His sum gives eight new digits with every single term. Today's record-breaking computers still use a descendant of it.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="darts">
+  <div class="prose">
+    <p class="when">Paris, 1777</p>
+    <h2>π by pure chance</h2>
+    <p class="dc">The Comte de Buffon dropped needles onto a floor of wooden planks and noticed that the chance of a needle crossing a crack involved π. Randomness, it turned out, knows about circles too.</p>
+    <p>Here is a simpler version. Throw darts at random into a square. The darts that land inside the quarter circle, divided by all the darts, approach π/4. Multiply by 4 and you have π.</p>
+  </div>
+  <figure class="fb" id="f-mc">
+    <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div class="fig" style="aspect-ratio:1/1;max-height:440px;background:var(--panel);border:1px solid var(--line)"><canvas></canvas></div>
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <div class="read">
+          <div><span class="k">Darts thrown</span><span class="mono v big" id="mc-n">0</span></div>
+          <div><span class="k">4 × inside ÷ thrown</span><span class="mono v big" id="mc-est">–</span></div>
+        </div>
+        <div class="fig" style="height:120px;background:var(--panel);border:1px solid var(--line)"><canvas id="mc-hist"></canvas></div>
+        <div class="ctl">
+          <button class="btn" id="mc-play">Throw</button>
+          <button class="btn" id="mc-speed">Speed ×1</button>
+          <button class="btn" id="mc-reset">Start over</button>
+        </div>
+      </div>
+    </div>
+    <figcaption>Red darts landed inside the curve, blue ones outside. The small chart tracks the estimate as darts pile up.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Watch how slowly it settles. To earn one more correct digit you need about a hundred times more darts. Chance finds π, but it is no way to hunt for digits.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="hunters">
+  <div class="prose">
+    <p class="when">1873 to today</p>
+    <h2>The digit hunters</h2>
+    <p class="dc">In 1873 an English schoolteacher, William Shanks, published 707 digits, worked out by hand over many years. For 71 years nobody checked. Then, in 1944, D. F. Ferguson found that Shanks had slipped at digit 528. Everything after it was wrong.</p>
+    <p>A few years later, computers took over the hunt, and the numbers exploded.</p>
+  </div>
+  <figure class="fb">
+    <div class="tl" id="tl-rows"></div>
+    <figcaption>Correct decimal places at each record. Bars are on a log scale: each step to the right is ten times more digits. Large counts are rounded.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>ENIAC needed 70 hours for two thousand digits. Today's records run on ordinary servers stuffed with hard drives, mostly to test the hardware. In 2025 the count passed 300 trillion. Printed in one line in this page's type, those digits would reach the Sun and back more than twice.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="enough">
+  <div class="prose">
+    <p class="when">The end of the chase</p>
+    <h2>How much π is enough?</h2>
+    <p class="dc">NASA's engineers navigate spacecraft across the solar system with just 15 decimal places. So why keep going? Slide the number of digits and see how big the error would be when measuring the rim of some very large circles.</p>
+  </div>
+  <figure class="fb" id="f-need">
+    <div class="ctl">
+      <span class="lab">Using π to <b id="need-dl">15</b> decimal places</span>
+      <input type="range" id="need-d" min="0" max="40" value="15" aria-label="Digits of pi used">
+    </div>
+    <div class="mono v" id="need-pi" style="font-size:18px"></div>
+    <div class="need" id="need-rows"></div>
+    <figcaption>Error in the length of the rim when π is cut short. Bars are on a log scale, from the Planck length up to the size of the universe.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>About 40 digits would measure the rim of the visible universe to less than the width of an atom. Every digit beyond that is useless for building anything.</p>
+    <p>But people kept chasing anyway, because the chase itself gave us better tools: Archimedes' method grew into calculus, infinite sums grew into modern analysis, and the digit hunts tested the first computers. π was never the point. It was the thing worth running after.</p>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:20px 48px">
+  <a class="next t-blue" href="fourier.html">
+    <div class="ct"><span>Next story</span><h2>Drawing with circles</h2><p>How spinning wheels stacked on spinning wheels can draw anything at all.</p></div>
+    <div class="fig" data-cover="fourier"><canvas></canvas></div>
+  </a>
+</section>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script>
+{
+const {$,$$,TAU,reduce,PI_S,PI_LONG,P,rgba,hl,fmt,fit,reg,playBtn,svgT}=MV;
+
+/* wheel */
+try{
+const box=$('#f-wheel .fig'),cv=$('canvas',box),sl=$('#wheel-u');
+const o={box,u:0.62,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);
+  const x0=28,D=Math.min((W-x0-40)/(Math.PI+0.25),H*0.62),r=D/2,gy=H-46,th=this.u*TAU,cx=x0+r*th,cy=gy-r;
+  c.strokeStyle=P.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(10,gy);c.lineTo(W-10,gy);c.stroke();
+  c.font='13px Instrument Sans,sans-serif';c.textAlign='center';c.fillStyle=P.mute;
+  for(let k=0;k<=3;k++){const x=x0+k*D;c.strokeStyle=P.ink;c.beginPath();c.moveTo(x,gy);c.lineTo(x,gy+10);c.stroke();c.fillText(k===0?'start':k===1?'1 diameter':k+'',x,gy+26)}
+  const px=x0+Math.PI*D;c.strokeStyle=P.red;c.beginPath();c.moveTo(px,gy-6);c.lineTo(px,gy+10);c.stroke();c.fillStyle=P.red;c.fillText('π',px,gy+26);
+  c.strokeStyle=P.red;c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(x0,gy);c.lineTo(cx,gy);c.stroke();
+  c.beginPath();c.arc(cx,cy,r,0,TAU);c.fillStyle=P.panel;c.fill();c.lineWidth=2;c.strokeStyle=rgba('ink',.35);c.stroke();
+  if(this.u<1){c.beginPath();c.arc(cx,cy,r,Math.PI/2+th,Math.PI/2+TAU);c.strokeStyle=P.red;c.lineWidth=6;c.stroke()}
+  for(let i=0;i<8;i++){const a=th+i*Math.PI/4;c.strokeStyle=rgba('ink',.18);c.lineWidth=1.5;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));c.stroke()}
+  c.strokeStyle=P.blue;c.lineWidth=5;c.beginPath();c.moveTo(cx+r*Math.cos(th+Math.PI),cy+r*Math.sin(th+Math.PI));c.lineTo(cx+r*Math.cos(th),cy+r*Math.sin(th));c.stroke();
+  const m0=Math.PI/2+th;c.fillStyle=P.red;c.beginPath();c.arc(cx+r*Math.cos(m0),cy+r*Math.sin(m0),7,0,TAU);c.fill();
+  c.fillStyle=P.ink;c.beginPath();c.arc(cx,cy,4,0,TAU);c.fill();
+  c.font='600 14px Instrument Sans,sans-serif';c.textAlign='left';c.fillStyle=P.ink;
+  const txt=this.u>=1?'3 diameters and 0.14159… more':(this.u*Math.PI).toFixed(3)+' diameters so far';c.fillText(txt,Math.min(Math.max(10,cx-60),W-230),20);
+  $('#wheel-l').textContent=this.u.toFixed(2);sl.value=this.u*1000;
+},tick(dt){this.u+=dt/6000;if(this.u>=1){this.u=1;this.setPlay(false)}this.draw()},onPlay(){if(this.u>=1)this.u=0}};
+reg(o);sl.oninput=()=>{o.u=sl.value/1000;o.draw()};playBtn($('#wheel-play'),o,'Roll it','Pause');
+}catch(e){console.error(e)}
+
+/* guesses */
+try{
+const G=[['Bible',3,'1 Kings 7:23'],['Babylon',3.125,'c. 1900 BC'],['Egypt',256/81,'Rhind papyrus'],['Archimedes',22/7,'upper bound'],['Archimedes',223/71,'lower bound'],['Ptolemy',377/120,'c. AD 150'],['Liu Hui',3.1416,'AD 263'],['Zu Chongzhi',355/113,'AD 480']];
+const svg=$('#f-guess svg'),box=svg.parentElement,sl=$('#guess-z');
+const o={box,z:0,draw(){
+  const W=box.clientWidth,H=box.clientHeight,w=0.2*10**(-this.z),lo=Math.PI-w,hi=Math.PI+w,m={l:20,r:20},X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),ay=H-58;
+  let h=`<line x1="${m.l}" x2="${W-m.r}" y1="${ay}" y2="${ay}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const raw=2*w/5,p10=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*p10).find(s=>s>=raw),dec=Math.max(0,-Math.floor(Math.log10(st)));
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const x=X(v);h+=`<line x1="${x}" x2="${x}" y1="${ay}" y2="${ay+6}" stroke="var(--ink)"/>`+svgT(x,ay+22,v.toFixed(dec),'middle','var(--mute)')}
+  h+=`<line x1="${X(Math.PI)}" x2="${X(Math.PI)}" y1="18" y2="${ay+8}" stroke="var(--red)" stroke-width="3"/>`+svgT(X(Math.PI),ay+42,'π = '+Math.PI.toFixed(Math.min(12,dec+3)),'middle','var(--red)','font-weight="600"');
+  const inside=[],left=[],right=[];G.forEach(g=>{if(g[1]<lo)left.push(g);else if(g[1]>hi)right.push(g);else inside.push(g)});
+  inside.sort((a,b)=>a[1]-b[1]);const rowEnd=[-1e9,-1e9,-1e9];
+  inside.forEach(g=>{const x=X(g[1]),lw=g[0].length*7.5+10;let r=rowEnd.findIndex(e=>e<x-lw/2-6);if(r<0)r=2;rowEnd[r]=x+lw/2;const y=ay-30-r*38;
+    h+=`<line x1="${x}" x2="${x}" y1="${y+6}" y2="${ay}" stroke="var(--blue)" stroke-width="1.5"/><circle cx="${x}" cy="${ay}" r="5" fill="var(--blue)"/>`;
+    h+=svgT(x,y,g[0],'middle','var(--ink)','font-weight="600" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"')});
+  if(left.length)h+=svgT(m.l,16,'← '+left.map(g=>g[0]).filter((v,i,a)=>a.indexOf(v)===i).join(', '),'start','var(--mute)');
+  if(right.length)h+=svgT(W-m.r,H-6,right.map(g=>g[0]).filter((v,i,a)=>a.indexOf(v)===i).join(', ')+' →','end','var(--mute)');
+  svg.innerHTML=h;$('#guess-zl').textContent='×'+fmt(10**this.z);sl.value=this.z*100;
+},tick(dt){this.z+=dt/2500;if(this.z>=5){this.z=5;this.setPlay(false)}this.draw()},onPlay(){if(this.z>=5)this.z=0}};
+reg(o);sl.oninput=()=>{o.z=sl.value/100;o.draw()};playBtn($('#guess-play'),o,'Zoom in','Pause');
+}catch(e){console.error(e)}
+
+/* Archimedes */
+try{
+const box=$('#f-arch .fig'),cv=$('canvas',box),sl=$('#arch-n');let acc=0;
+function geo(c,cx,cy,R,lw,n,off){const co=Math.cos(Math.PI/n);c.lineJoin='round';
+  c.beginPath();for(let k=0;k<n;k++){const a=off+TAU*k/n+Math.PI/n,r=R/co,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);k?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();
+  c.fillStyle=rgba('blue',.16);c.fill();c.strokeStyle=P.blue;c.lineWidth=2*lw;c.stroke();
+  c.beginPath();c.arc(cx,cy,R,0,TAU);c.fillStyle=P.panel;c.fill();c.strokeStyle=P.ink;c.lineWidth=2.5*lw;c.stroke();
+  c.beginPath();for(let k=0;k<n;k++){const a=off+TAU*k/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);k?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();
+  c.fillStyle=rgba('red',.22);c.fill();c.strokeStyle=P.red;c.lineWidth=2*lw;c.stroke()}
+const o={box,n:6,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g,n=this.n;c.clearRect(0,0,W,H);
+  const wide=W>540,off=-Math.PI/n,co=Math.cos(Math.PI/n);
+  const R=wide?Math.min(H*0.42,W*0.3):Math.min(W*0.38,H*0.34),cx=wide?W*0.34:W*0.46,cy=wide?H*0.5:H*0.4;
+  geo(c,cx,cy,R,1,n,off);
+  const m=wide?Math.min(H*0.32,W*0.19):Math.min(W*0.22,H*0.2,90),mx=wide?W-m-18:W-m-10,my=wide?H*0.5:H-m-10;
+  const fx=cx+R*(co+1/co)/2,fy=cy,gap=R*(1/co-co),z=Math.max(2,Math.min(2e5,m*0.6/gap));
+  c.strokeStyle=rgba('ink',.5);c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(fx+4,fy);c.lineTo(mx-m,my);c.stroke();c.setLineDash([]);
+  c.beginPath();c.arc(fx,fy,5,0,TAU);c.stroke();
+  c.save();c.beginPath();c.arc(mx,my,m,0,TAU);c.fillStyle=P.panel;c.fill();c.clip();c.translate(mx,my);c.scale(z,z);c.translate(-fx,-fy);geo(c,cx,cy,R,1/z*1.4,n,off);c.restore();
+  c.beginPath();c.arc(mx,my,m,0,TAU);c.strokeStyle=P.ink;c.lineWidth=2;c.stroke();
+  c.font='600 13px Instrument Sans,sans-serif';c.fillStyle=P.ink;c.textAlign='center';c.fillText(`magnified ×${z<100?z.toFixed(1):fmt(z)}`,mx,my+m+18>H-2?my-m-8:my+m+18);
+  const lo=n*Math.sin(Math.PI/n),hi=n*Math.tan(Math.PI/n);
+  $('#arch-nl').textContent=n;sl.value=n;$('#arch-lo').innerHTML=hl(lo.toFixed(10),PI_S);$('#arch-hi').innerHTML=hl(hi.toFixed(10),PI_S);$('#arch-gap').textContent=(hi-lo).toPrecision(3);
+},tick(dt){acc+=dt;if(acc>90){acc=0;this.n=this.n>=192?3:this.n+1;this.draw()}}};
+reg(o);sl.oninput=()=>{o.n=+sl.value;o.draw()};
+playBtn($('#arch-play'),o,'Play','Pause');
+$$('#f-arch [data-n]').forEach(b=>b.onclick=()=>{o.setPlay(false);o.n=+b.dataset.n;o.draw()});
+$('#arch-dbl').onclick=()=>{o.setPlay(false);o.n=Math.min(192,o.n*2);o.draw()};
+}catch(e){console.error(e)}
+
+/* series race */
+try{
+const NM=100000;
+const S=[{name:'Wallis',year:1655,col:'mute',f:'2 · (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · …'},{name:'Leibniz',year:1674,col:'yellow',f:'4 · (1 − 1/3 + 1/5 − 1/7 + …)'},{name:'Nilakantha',year:1501,col:'blue',f:'3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − …'},{name:'Machin',year:1706,col:'red',f:'16·arctan(1/5) − 4·arctan(1/239)'},{name:'Ramanujan',year:1914,col:'ink',f:'1/π = (2√2/9801) Σ (4k)!(1103+26390k) / ((k!)⁴·396⁴ᵏ)'}];
+S.forEach(s=>s.v=new Float64Array(NM+1));
+{let p=1;S[0].v[0]=2;for(let k=1;k<=NM;k++){p*=4*k*k/(4*k*k-1);S[0].v[k]=2*p}}
+{let s=0;for(let k=0;k<NM;k++){s+=(k%2?-1:1)/(2*k+1);S[1].v[k+1]=4*s}}
+{let s=3;S[2].v[1]=3;for(let k=1;k<NM;k++){s+=(k%2?1:-1)*4/((2*k)*(2*k+1)*(2*k+2));S[2].v[k+1]=s}}
+{let a=0,b=0;for(let k=0;k<NM;k++){if(k<30){const sg=k%2?-1:1;a+=sg*Math.pow(1/5,2*k+1)/(2*k+1);b+=sg*Math.pow(1/239,2*k+1)/(2*k+1);S[3].v[k+1]=16*a-4*b}else S[3].v[k+1]=S[3].v[k]}}
+{const f=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};let s=0;for(let k=0;k<NM;k++){if(k<4){s+=f(4*k)*(1103+26390*k)/(Math.pow(f(k),4)*Math.pow(396,4*k));S[4].v[k+1]=1/(2*Math.SQRT2/9801*s)}else S[4].v[k+1]=S[4].v[k]}}
+const dig=(s,n)=>{const e=Math.abs(s.v[n]-Math.PI);return e===0?15.9:Math.max(0,Math.min(15.9,-Math.log10(e)))};
+const ns=[];for(let i=0;i<=500;i++){const n=Math.round(10**(i/100));if(!ns.length||ns[ns.length-1]!==n)ns.push(n)}
+const svg=$('#f-race svg'),box=svg.parentElement,sl=$('#race-v');
+$('#race-rows').innerHTML=S.map((s,i)=>`<div class="r"><div class="nm"><span class="sw" style="background:var(--${s.col})"></span>${s.name}<small>${s.year}</small></div><div class="f">${s.f}</div><div class="mono v" id="rv${i}"></div></div>`).join('');
+const o={box,v:600,draw(){
+  const W=box.clientWidth,H=box.clientHeight,cur=Math.max(1,Math.round(10**(this.v/200))),m={l:30,r:W<520?100:130,t:12,b:28},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const X=n=>m.l+Math.log10(n)/5*pw,Y=d=>m.t+ph-d/16*ph;let h='';
+  for(const d of [0,5,10,15])h+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)"/>`+svgT(m.l-6,Y(d)+4,d,'end','var(--mute)');
+  ['1','10','100','1k','10k','100k'].forEach((t,i)=>{if(W<520&&i%2)return;h+=svgT(X(10**i),H-8,t,'middle','var(--mute)')});
+  h+=svgT(m.l+4,m.t+12,'correct digits','start','var(--mute)');
+  h+=`<line x1="${X(cur)}" x2="${X(cur)}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
+  const ends=[];
+  S.forEach((s,i)=>{let d='';for(const n of ns){if(n>cur)break;d+=(d?'L':'M')+X(n).toFixed(1)+','+Y(dig(s,n)).toFixed(1)}d+=(d?'L':'M')+X(cur).toFixed(1)+','+Y(dig(s,cur)).toFixed(1);
+    h+=`<path d="${d}" fill="none" stroke="var(--${s.col})" stroke-width="${s.col==='mute'?2:3}" stroke-linejoin="round"/><circle cx="${X(cur)}" cy="${Y(dig(s,cur))}" r="4.5" fill="var(--${s.col})"/>`;ends.push({i,y:Y(dig(s,cur))})});
+  ends.sort((a,b)=>a.y-b.y);for(let j=1;j<ends.length;j++)if(ends[j].y-ends[j-1].y<16)ends[j].y=ends[j-1].y+16;
+  const ov=ends[ends.length-1].y-(m.t+ph);if(ov>0)ends.forEach(e=>e.y-=ov);
+  ends.forEach(e=>{const s=S[e.i];h+=`<text x="${X(cur)+10}" y="${e.y+4}" font-size="13" font-weight="600" fill="var(--${s.col==='yellow'?'ink':s.col})" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">${s.name} ${Math.floor(dig(s,cur))}</text>`});
+  svg.innerHTML=h;$('#race-nl').textContent=fmt(cur);sl.value=this.v;
+  S.forEach((s,i)=>$('#rv'+i).innerHTML=hl(s.v[cur].toFixed(15),PI_S));
+},tick(dt){this.v+=dt*0.06;if(this.v>=1000){this.v=1000;this.setPlay(false)}this.draw()},onPlay(){if(this.v>=999)this.v=0}};
+reg(o);sl.oninput=()=>{o.v=+sl.value;o.draw()};playBtn($('#race-play'),o,'Play the race','Pause');
+}catch(e){console.error(e)}
+
+/* darts */
+try{
+const box=$('#f-mc .fig'),cv=$('canvas',box),hcv=$('#mc-hist');
+const cap=80000,xs=new Float32Array(cap),ys=new Float32Array(cap);
+let inside=0,total=0,hist=[],nextH=10,layer=null,lc=null,speed=1,lastUI=0;
+const o={box,
+geom(){const {W,H}=this.g,S=Math.min(W,H)-28;return {S,ox:(W-S)/2,oy:(H-S)/2}},
+dot(x,y){const {S,ox,oy}=this.gm;lc.fillStyle=x*x+y*y<=1?P.red:P.blue;lc.fillRect(ox+x*S-1,oy+(1-y)*S-1,2.2,2.2)},
+draw(){const g=this.g||(this.g=fit(cv));this.gm=this.geom();layer=document.createElement('canvas');layer.width=cv.width;layer.height=cv.height;lc=layer.getContext('2d');lc.setTransform(g.d,0,0,g.d,0,0);
+  const m=Math.min(total,cap);for(let i=0;i<m;i++)this.dot(xs[i],ys[i]);this.paint();this.ui();this.hist()},
+paint(){const {c,W,H}=this.g,{S,ox,oy}=this.gm;c.clearRect(0,0,W,H);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(layer,0,0);c.restore();
+  c.strokeStyle=P.ink;c.lineWidth=2.5;c.strokeRect(ox,oy,S,S);c.beginPath();c.arc(ox,oy+S,S,-Math.PI/2,0);c.stroke();
+  if(total<1){c.fillStyle=P.mute;c.font='15px Instrument Sans,sans-serif';c.textAlign='center';c.fillText('Press Throw to start',ox+S/2,oy+S/2)}},
+ui(){$('#mc-n').textContent=fmt(total);$('#mc-est').innerHTML=total?hl((4*inside/total).toFixed(6),PI_S):'–'},
+hist(){const {c,W,H}=fit(hcv);c.clearRect(0,0,W,H);const lo=2.9,hi=3.4,Y=v=>H-8-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(H-26),L=Math.log10(Math.max(100,total)),X=n=>8+Math.log10(n)/L*(W-40);
+  c.strokeStyle=P.ink;c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(8,Y(Math.PI));c.lineTo(W-32,Y(Math.PI));c.stroke();c.setLineDash([]);
+  c.fillStyle=P.ink;c.font='13px Instrument Sans,sans-serif';c.textAlign='left';c.fillText('π',W-24,Y(Math.PI)+4);
+  if(hist.length>1){c.strokeStyle=P.blue;c.lineWidth=2;c.beginPath();hist.forEach(([n,v],i)=>i?c.lineTo(X(n),Y(v)):c.moveTo(X(n),Y(v)));c.stroke()}
+  c.fillStyle=P.mute;c.fillText('estimate as darts pile up',8,14)},
+tick(dt){if(!this.g||!lc){this.draw();return}const k=Math.ceil(speed*dt*0.3);
+  for(let i=0;i<k;i++){const x=Math.random(),y=Math.random();if(x*x+y*y<=1)inside++;if(total<cap){xs[total]=x;ys[total]=y}this.dot(x,y);total++;if(total>=nextH){hist.push([total,4*inside/total]);nextH=Math.ceil(nextH*1.04)}}
+  this.paint();const now=performance.now();if(now-lastUI>80){lastUI=now;this.ui();this.hist()}}};
+reg(o);playBtn($('#mc-play'),o,'Throw','Pause');
+const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!reduce&&!total){o.setPlay(true);dio.disconnect()}},{threshold:0.5});dio.observe(box);
+$('#mc-speed').onclick=e=>{speed=speed===1?10:speed===10?100:1;e.target.textContent='Speed ×'+speed};
+$('#mc-reset').onclick=()=>{inside=total=0;hist=[];nextH=10;o.draw()};
+}catch(e){console.error(e)}
+
+/* timeline */
+try{
+const T=[[-1900,'Babylon','clay tablet, 25/8',1],[-1650,'Egypt','Rhind papyrus',1],[-250,'Archimedes','96-sided polygons',2],[480,'Zu Chongzhi','355/113',6],[1400,'Madhava','first infinite series',11],[1424,'Jamshīd al-Kāshī','polygon of 3·2²⁸ sides',16],[1610,'Ludolph van Ceulen','polygon of 2⁶² sides',35],[1706,'John Machin','arctan formula',100],[1873,'William Shanks','by hand (707 claimed)',527],[1949,'ENIAC','70 hours of computing',2037],[1961,'Shanks & Wrench','IBM 7090',100265],[1973,'Guilloud & Bouyer','CDC 7600',1001250],[1989,'Chudnovsky brothers','home-built supercomputer',1011196691],[2002,'Kanada team','Hitachi SR8000',1.2411e12],[2010,'Kondo & Yee','a desktop PC',5e12],[2019,'Emma Haruka Iwao','Google Cloud',31.4e12],[2022,'Emma Haruka Iwao','Google Cloud',100e12],[2024,'StorageReview','y-cruncher',202e12],[2025,'Linus Media Group & KIOXIA','y-cruncher',300e12]];
+const top=Math.log10(300e12)+0.3;
+const words=n=>n<1e5?fmt(n):n<1e6?Math.round(n/1e3)+' thousand':n<1e9?(n/1e6).toFixed(n<1e7?1:0)+' million':n<1e12?(n/1e9).toFixed(1)+' billion':(+(n/1e12).toFixed(1))+' trillion';
+$('#tl-rows').innerHTML=T.map(([y,w,m,n])=>`<div class="r"><div class="y">${y<0?-y+' BC':y}</div><div class="who">${w}<small>${m}</small></div><div class="bw"><div class="bar" style="width:${Math.max(1.5,(Math.log10(n)+0.3)/top*82)}%">${PI_LONG}</div><span class="n">${words(n)}</span></div></div>`).join('');
+}catch(e){console.error(e)}
+
+/* how much is enough */
+try{
+const C=[['Earth’s equator','12,742 km across',1.2742e7],['Earth’s orbit','300 million km across',2.992e11],['Voyager 1’s reach','a circle 50 billion km across',5e13],['The visible universe','93 billion light years across',8.8e26]];
+const THINGS=[[1e4,'a town'],[100,'a football field'],[4,'a car'],[0.1,'a hand'],[1e-3,'a grain of sand'],[8e-5,'a hair’s width'],[2e-6,'a bacterium'],[1e-7,'a virus'],[1e-10,'an atom'],[1e-15,'an atom’s nucleus'],[1.6e-35,'the Planck length']];
+const unit=m=>m>=1000?(m/1000).toPrecision(3)+' km':m>=1?m.toPrecision(3)+' m':m>=1e-2?(m*100).toPrecision(3)+' cm':m>=1e-3?(m*1e3).toPrecision(3)+' mm':m>=1e-6?(m*1e6).toPrecision(3)+' µm':m>=1e-9?(m*1e9).toPrecision(3)+' nm':m.toExponential(1)+' m';
+const like=m=>{if(m>2e4)return 'way off';let b=THINGS[0];for(const t of THINGS)if(Math.abs(Math.log10(m/t[0]))<Math.abs(Math.log10(m/b[0])))b=t;return (m<b[0]/30?'smaller than ':'about ')+b[1]};
+const lo=-35,hi=27;
+$('#need-rows').innerHTML=C.map((c,i)=>`<div class="r"><div class="nm">${c[0]}<small>${c[1]}</small></div><div class="track"><div class="fill" id="nf${i}"></div></div><div class="val mono" id="nv${i}"></div></div>`).join('');
+const upd=()=>{const d=+$('#need-d').value;$('#need-dl').textContent=d;$('#need-pi').innerHTML='π ≈ <b>'+PI_LONG.slice(0,d?d+2:1)+'</b>';
+  const rem=parseFloat('0.'+PI_LONG.slice(2+d,2+d+17))*10**(-d);
+  C.forEach((c,i)=>{const e=c[2]*rem;$('#nf'+i).style.width=Math.max(1,Math.min(100,(Math.log10(e)-lo)/(hi-lo)*100))+'%';$('#nv'+i).innerHTML=`${unit(e)}<small>${like(e)}</small>`})};
+$('#need-d').oninput=upd;upd();
+}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>

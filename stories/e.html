@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The bank that paid too much</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+body{--story:var(--ink)}
+.when,.prose .dc::first-letter{color:var(--red)}
+.eq{font:400 clamp(40px,7vw,72px)/1.1 'Libre Caslon Display',serif;text-align:center;margin:28px 0}
+</style>
+</head>
+<body>
+<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">The bank that paid too much</span><a href="primes.html">Next: The atoms of arithmetic →</a><span class="progress" style="background:var(--red)"></span></nav>
+
+<header class="hero t-ink gut">
+  <div class="hero-in">
+    <div>
+      <h1>The bank that paid too much</h1>
+      <p class="dek">A 17th-century question about interest uncovers e, the number that turns up wherever things grow, shrink, or get shuffled.</p>
+      <p class="meta">5 chapters · about 12 minutes</p>
+      <ul class="toc">
+        <li><a href="#bank">Bernoulli's bank</a></li>
+        <li><a href="#speed">Growth that is its own speed</a></li>
+        <li><a href="#area">The area that equals one</a></li>
+        <li><a href="#hats">The lost hats</a></li>
+        <li><a href="#euler">When e meets π</a></li>
+      </ul>
+    </div>
+    <div class="fig" data-cover="e"><canvas></canvas></div>
+  </div>
+</header>
+
+<section class="ch gut" id="bank">
+  <div class="prose">
+    <p class="when">Basel, 1683</p>
+    <h2>Bernoulli's bank</h2>
+    <p class="dc">Jacob Bernoulli imagined a very generous bank. Deposit $1 and it pays 100% interest a year. At the end of the year you have $2.</p>
+    <p>Now suppose the bank pays half the interest every six months. After six months you have $1.50, and the second payment is 50% of that, so you end with $2.25. Pay four times a year and you get $2.44. Every month: $2.61. The more often interest is paid, the more you get. So is there any limit? Could a bank that paid every instant make you rich?</p>
+  </div>
+  <figure class="fb" id="f-bank">
+    <div class="fig" style="height:380px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab">Paid <b id="bank-nl">12</b> times a year</span>
+      <input type="range" id="bank-v" min="0" max="750" value="108" aria-label="Payouts per year">
+    </div>
+    <div class="ctl" id="bank-pre">
+      <button class="btn" data-n="1">Yearly</button>
+      <button class="btn" data-n="12">Monthly</button>
+      <button class="btn" data-n="365">Daily</button>
+      <button class="btn" data-n="8760">Hourly</button>
+      <button class="btn" data-n="31536000">Every second</button>
+      <button class="btn" id="bank-play">Play</button>
+    </div>
+    <div class="read">
+      <div><span class="k">$1 after one year</span><span class="mono v big" id="bank-val"></span></div>
+      <div><span class="k">Still short of e by</span><span class="mono v" id="bank-gap"></span></div>
+    </div>
+    <figcaption>Each step is one payout. Grey stairs show yearly, twice-yearly, quarterly and monthly payouts for comparison. The dashed blue curve is interest paid every instant.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>No riches. The total creeps upward and stalls at $2.71828… Even paid every second, the extra over daily interest is less than a cent. Bernoulli could show it was between 2 and 3. Half a century later Leonhard Euler named the limit <em>e</em> and calculated it to 23 digits.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="speed">
+  <div class="prose">
+    <p class="when">The property that makes e special</p>
+    <h2>Growth that is its own speed</h2>
+    <p class="dc">Doubling curves, tripling curves, all exponential curves have the same shape: the bigger they get, the faster they grow. But only one of them grows at a speed exactly equal to its own height.</p>
+    <p>Below, the yellow triangle shows how steeply the curve climbs at the point you choose. Change the base and look for the curve where slope and height match everywhere.</p>
+  </div>
+  <figure class="fb" id="f-slope">
+    <div class="fig" style="height:380px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab">Base <b id="sl-al">2.000</b></span>
+      <input type="range" id="sl-a" min="1.3" max="4" step="0.001" value="2" aria-label="Base of the exponential">
+      <button class="btn" id="sl-e">Set the base to e</button>
+    </div>
+    <div class="ctl">
+      <span class="lab">Point at x = <b id="sl-xl">1.00</b></span>
+      <input type="range" id="sl-x" min="-1.5" max="1.6" step="0.01" value="1" aria-label="Position of the point">
+    </div>
+    <div class="read">
+      <div><span class="k"><span class="sw" style="background:var(--blue)"></span>Height</span><span class="mono v big" id="sl-h"></span></div>
+      <div><span class="k"><span class="sw" style="background:var(--yellow)"></span>Slope</span><span class="mono v big" id="sl-s"></span></div>
+      <div><span class="k">Slope ÷ height</span><span class="mono v big" id="sl-r"></span></div>
+    </div>
+    <figcaption>The curve is y = baseˣ. For base 2 the slope is always 0.693 times the height; for base 3 it is 1.099 times. Somewhere between lies the base where the ratio is exactly 1.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>That base is e. The curve eˣ is the only one (apart from stretching it up or down) that equals its own rate of growth. This is why e appears whenever something grows in proportion to its size: money with interest, bacteria in a dish, a rumour spreading, and, running backwards, radioactive atoms decaying or a cup of coffee cooling.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="area">
+  <div class="prose">
+    <p class="when">A different road to the same place</p>
+    <h2>The area that equals one</h2>
+    <p class="dc">Draw the curve y = 1/x. Shade the area underneath it, starting at 1 and stretching to the right. Keep stretching until the shaded area is exactly 1.</p>
+  </div>
+  <figure class="fb" id="f-area">
+    <div class="fig" style="height:300px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab">Right edge <b id="ar-bl">2.000</b></span>
+      <input type="range" id="ar-b" min="1" max="4" step="0.001" value="2" aria-label="Right edge of shaded area">
+      <button class="btn" id="ar-find">Find it for me</button>
+    </div>
+    <div class="read">
+      <div><span class="k">Shaded area</span><span class="mono v big" id="ar-val"></span></div>
+      <div><span class="k">e to 15 places</span><span class="mono v"><b>2.718281828459045</b></span></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>You stop at e. Interest, growth speed and area under a curve: three questions that look unrelated, with the same answer. Mathematicians take that kind of coincidence as a sign that a number is fundamental.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="hats">
+  <div class="prose">
+    <p class="when">Paris, 1708</p>
+    <h2>The lost hats</h2>
+    <p class="dc">Pierre Rémond de Montmort posed a puzzle that, in its modern form, goes like this. Guests leave their hats at the door of a party. At the end of the night a careless attendant hands the hats back completely at random. What is the chance that nobody gets their own hat?</p>
+    <p>You might expect the answer to depend on the number of guests. Run the party a few thousand times and see.</p>
+  </div>
+  <figure class="fb" id="f-hats">
+    <div class="fig" style="height:240px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab"><b id="hat-nl">8</b> guests</span>
+      <input type="range" id="hat-n" min="2" max="12" value="8" aria-label="Number of guests">
+      <button class="btn" id="hat-play">Run parties</button>
+      <button class="btn" id="hat-speed">Speed ×1</button>
+      <button class="btn" id="hat-reset">Start over</button>
+    </div>
+    <div class="read">
+      <div><span class="k">Parties so far</span><span class="mono v big" id="hat-t">0</span></div>
+      <div><span class="k">Nobody got their own hat</span><span class="mono v big" id="hat-p">–</span></div>
+      <div><span class="k">Exact chance for this many guests</span><span class="mono v big" id="hat-x"></span></div>
+      <div><span class="k">1 ÷ e</span><span class="mono v big"><b>36.79%</b></span></div>
+    </div>
+    <figcaption>Each guest's colour is shown on their body; the hat on their head shows whose hat they were given. A ring marks a guest who got their own hat back.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>With 2 guests the chance is 50%. With 3, it is 33.3%. By 7 guests it has settled at 36.79%, which is 1 divided by e, and it stays there whether the party has ten guests or ten million. Nothing in the puzzle mentions growth or interest, yet e is waiting at the end.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="euler">
+  <div class="prose">
+    <p class="when">Euler, 1748</p>
+    <h2>When e meets π</h2>
+    <p class="dc">Bernoulli's bank grew money by taking small steps: (1 + 1/n), n times. Euler asked what happens if each small step is a turn instead of a stretch. In the world of imaginary numbers, multiplying by (1 + iπ/n) rotates a point a little and pushes it out slightly.</p>
+    <p>Take n of those steps. As n grows, the path curls into a perfect half circle and lands on −1.</p>
+  </div>
+  <figure class="fb" id="f-eu">
+    <div class="fig" style="height:420px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab"><b id="eu-nl">6</b> steps</span>
+      <input type="range" id="eu-n" min="0" max="1000" value="389" aria-label="Number of steps">
+      <button class="btn" id="eu-play">Play</button>
+    </div>
+    <div class="read">
+      <div><span class="k">(1 + iπ/n)ⁿ lands at</span><span class="mono v big" id="eu-v"></span></div>
+    </div>
+    <figcaption>Each dot is one more multiplication by (1 + iπ/n), starting from 1. The dashed circle has radius 1.</figcaption>
+  </figure>
+  <div class="eq">e<sup style="font-size:.5em">iπ</sup> + 1 = 0</div>
+  <div class="prose">
+    <p>This is Euler's identity, often called the most beautiful equation in mathematics. It ties together e from growth, π from circles, i from imaginary numbers, and 1 and 0, the building blocks of counting.</p>
+    <p class="pull">A question about a generous bank ends at the edge of a circle.</p>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:20px 48px">
+  <a class="next t-paper" href="primes.html">
+    <div class="ct"><span>Next story</span><h2>The atoms of arithmetic</h2><p>Primes look random one at a time. On spirals, patterns appear.</p></div>
+    <div class="fig" data-cover="primes"><canvas></canvas></div>
+  </a>
+</section>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script>
+{
+const {$,$$,TAU,reduce,E_S,P,rgba,hl,fmt,fit,reg,playBtn,svgT}=MV;
+
+/* bank */
+try{
+const svg=$('#f-bank svg'),box=svg.parentElement,sl=$('#bank-v');
+const nOf=v=>Math.max(1,Math.round(10**(v/100)));
+const o={box,n:12,v:108,draw(){
+  const W=box.clientWidth,H=box.clientHeight,m={l:44,r:W<520?60:80,t:14,b:28},pw=W-m.l-m.r,ph=H-m.t-m.b,X=t=>m.l+t*pw,Y=v=>m.t+ph-(v-1)/1.85*ph;
+  const steps=n=>{let d=`M${X(0)},${Y(1)}`;if(n>1500){for(let i=1;i<=300;i++){const t=i/300;d+=`L${X(t).toFixed(1)},${Y(Math.pow(1+1/n,n*t)).toFixed(1)}`}return d}for(let k=1;k<=n;k++)d+=`H${X(k/n).toFixed(1)}V${Y(Math.pow(1+1/n,k)).toFixed(1)}`;return d};
+  let h='';
+  for(const v of [1,1.5,2,2.5])h+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+svgT(m.l-6,Y(v)+4,'$'+(v%1?v.toFixed(2):v),'end','var(--mute)');
+  ['start','6 months','1 year'].forEach((t,i)=>{if(W<420&&i==1)return;h+=svgT(X(i/2),H-8,t,i==0?'start':i==2?'end':'middle','var(--mute)')});
+  const sel=steps(this.n);h+=`<path d="${sel}V${Y(1)}H${X(0)}Z" fill="var(--red)" opacity=".1"/>`;
+  [1,2,4,12].forEach(n=>{if(n!==this.n)h+=`<path d="${steps(n)}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".55"/>`});
+  let ec='';for(let i=0;i<=120;i++){const t=i/120;ec+=(i?'L':'M')+X(t).toFixed(1)+','+Y(Math.exp(t)).toFixed(1)}
+  h+=`<path d="${ec}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/><path d="${sel}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+  const fin=Math.pow(1+1/this.n,this.n);
+  h+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(Math.E)}" y2="${Y(Math.E)}" stroke="var(--blue)" opacity=".5"/>`+svgT(X(1)+8,Y(Math.E)-4,'e','start','var(--blue)','font-weight="600"')+svgT(X(1)+8,Math.max(Y(fin)+14,Y(Math.E)+16),'$'+fin.toFixed(4),'start','var(--red)','font-weight="600"');
+  svg.innerHTML=h;$('#bank-nl').textContent=fmt(this.n);sl.value=this.v;
+  $('#bank-val').innerHTML=hl(fin.toFixed(10),E_S);$('#bank-gap').textContent=(Math.E-fin).toPrecision(3);
+},tick(dt){this.v+=dt*0.05;if(this.v>=750){this.v=750;this.setPlay(false)}this.n=nOf(this.v);this.draw()},onPlay(){if(this.v>=749)this.v=0}};
+reg(o);sl.oninput=()=>{o.v=+sl.value;o.n=nOf(o.v);o.draw()};
+$$('#bank-pre [data-n]').forEach(b=>b.onclick=()=>{o.setPlay(false);o.n=+b.dataset.n;o.v=Math.log10(o.n)*100;o.draw()});
+playBtn($('#bank-play'),o,'Play','Pause');
+}catch(e){console.error(e)}
+
+/* slope */
+try{
+const svg=$('#f-slope svg'),box=svg.parentElement,sa=$('#sl-a'),sx=$('#sl-x');
+const o={box,a:2,x:1,draw(){
+  const W=box.clientWidth,H=box.clientHeight,m={l:34,r:16,t:16,b:28},x0=-2,x1=2.2,ymax=Math.max(4,Math.pow(this.a,1.75)),X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>m.t+(1-y/ymax)*(H-m.t-m.b);
+  const a=this.a,px=this.x,py=Math.pow(a,px),s=py*Math.log(a);
+  let h=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/><line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  for(let x=-2;x<=2;x++)h+=svgT(X(x),H-8,x,'middle','var(--mute)');
+  [1,2,3,4,6,8,10,12,14].filter(v=>v<ymax).forEach(v=>h+=svgT(m.l-6,Y(v)+4,v,'end','var(--mute)'));
+  const tri=`M${X(px)},${Y(py)}L${X(px+1)},${Y(py)}L${X(px+1)},${Y(py+s)}Z`;
+  h+=`<path d="${tri}" fill="var(--yellow)" opacity=".35"/><line x1="${X(px+1)}" x2="${X(px+1)}" y1="${Y(py)}" y2="${Y(py+s)}" stroke="var(--yellow)" stroke-width="4"/>`;
+  h+=`<line x1="${X(px-3)}" x2="${X(px+3)}" y1="${Y(py-3*s)}" y2="${Y(py+3*s)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  let d='';for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(Math.min(ymax*1.2,Math.pow(a,x))).toFixed(1)}
+  h+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+  h+=`<line x1="${X(px)}" x2="${X(px)}" y1="${Y(0)}" y2="${Y(py)}" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(px)}" cy="${Y(py)}" r="6" fill="var(--red)"/>`;
+  h+=svgT(X(px+1)+6,Y(py+s/2)+4,'slope','start','var(--ink)','style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"')+svgT(X(px)-6,Y(py/2),'height','end','var(--blue)','style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"');
+  h+=`<defs><clipPath id="clp"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  svg.innerHTML=h;
+  const r=Math.log(a),hit=Math.abs(r-1)<0.003;
+  $('#sl-al').textContent=a.toFixed(3);sa.value=a;$('#sl-xl').textContent=px.toFixed(2);
+  $('#sl-h').textContent=py.toFixed(3);$('#sl-s').textContent=s.toFixed(3);$('#sl-r').innerHTML=hit?'<b>1.000</b> — base e':r.toFixed(3);
+}};
+reg(o);sa.oninput=()=>{o.a=+sa.value;o.draw()};sx.oninput=()=>{o.x=+sx.value;o.draw()};$('#sl-e').onclick=()=>{o.a=Math.E;o.draw()};
+}catch(e){console.error(e)}
+
+/* area */
+try{
+const svg=$('#f-area svg'),box=svg.parentElement,sl=$('#ar-b');
+const o={box,b:2,draw(){
+  const W=box.clientWidth,H=box.clientHeight,m={l:30,r:14,t:12,b:28},x0=0.3,x1=4.3,X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>m.t+(H-m.t-m.b)*(1-y/2.4);
+  let h='';for(const x of [1,2,3,4])h+=svgT(X(x),H-8,x,'middle','var(--mute)');
+  h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  let ar=`M${X(1)},${Y(0)}`;for(let i=0;i<=80;i++){const x=1+(this.b-1)*i/80;ar+=`L${X(x).toFixed(1)},${Y(1/x).toFixed(1)}`}ar+=`L${X(this.b)},${Y(0)}Z`;
+  const A=Math.log(this.b),hit=Math.abs(A-1)<0.0015;
+  h+=`<path d="${ar}" fill="${hit?'var(--blue)':'var(--yellow)'}" opacity="${hit?.85:.75}"/>`;
+  let cu='';for(let i=0;i<=160;i++){const x=0.42+(x1-0.42)*i/160;cu+=(i?'L':'M')+X(x).toFixed(1)+','+Y(1/x).toFixed(1)}
+  h+=`<path d="${cu}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line x1="${X(Math.E)}" x2="${X(Math.E)}" y1="${Y(0)}" y2="${Y(0)+6}" stroke="var(--blue)" stroke-width="2"/>`+svgT(X(Math.E),Y(0)-6,'e','middle','var(--blue)','font-weight="600"')+svgT(X(1.04)+10,Y(1.9),'y = 1/x','start');
+  if(this.b>1.25)h+=svgT(X((1+this.b)/2),Y(0.18),A.toFixed(3),'middle','var(--ink)','font-weight="700" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"');
+  svg.innerHTML=h;$('#ar-bl').textContent=this.b.toFixed(3);sl.value=this.b;$('#ar-val').innerHTML=hit?'<b>1.000</b> — the edge is at e':A.toFixed(4);
+},tick(dt){const d=Math.E-this.b;this.b+=Math.sign(d)*Math.min(Math.abs(d),dt*0.0012);if(Math.abs(Math.E-this.b)<1e-6){this.b=Math.E;this.playing=false}this.draw()}};
+reg(o);sl.oninput=()=>{o.b=+sl.value;o.draw()};$('#ar-find').onclick=()=>{if(Math.abs(o.b-Math.E)<1e-4)o.b=1.2;o.playing=true};
+}catch(e){console.error(e)}
+
+/* hats */
+try{
+const box=$('#f-hats .fig'),cv=$('canvas',box),sl=$('#hat-n');
+let n=8,perm=[],trials=0,der=0,speed=1,acc=0;
+const shuffle=()=>{perm=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[perm[i],perm[j]]=[perm[j],perm[i]]}};
+const exact=n=>{let s=0,f=1;for(let k=0;k<=n;k++){if(k)f*=k;s+=(k%2?-1:1)/f}return s};
+const hue=i=>`hsl(${Math.round(i*360/n+10)},68%,${48}%)`;
+const o={box,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);
+  const perRow=W<520&&n>6?Math.ceil(n/2):n,rows=Math.ceil(n/perRow),cw=(W-20)/perRow,rh=(H-10)/rows,sz=Math.min(cw*0.32,rh*0.2);
+  for(let i=0;i<n;i++){const col=i%perRow,row=Math.floor(i/perRow),x=10+cw*(col+0.5),base=10+rh*(row+1)-10,headY=base-sz*2.6,own=perm[i]===i;
+    if(own){c.strokeStyle=P.ink;c.lineWidth=3;c.beginPath();c.ellipse(x,base-sz*1.6,sz*1.9,sz*2.35,0,0,TAU);c.stroke()}
+    c.fillStyle=hue(i);c.beginPath();c.moveTo(x-sz*1.1,base);c.quadraticCurveTo(x-sz*1.1,base-sz*1.9,x,base-sz*1.9);c.quadraticCurveTo(x+sz*1.1,base-sz*1.9,x+sz*1.1,base);c.closePath();c.fill();
+    c.fillStyle=P.ink;c.beginPath();c.arc(x,headY,sz*0.72,0,TAU);c.fill();
+    if(perm.length){c.fillStyle=hue(perm[i]);c.fillRect(x-sz*0.95,headY-sz*0.72,sz*1.9,sz*0.22);c.fillRect(x-sz*0.58,headY-sz*1.55,sz*1.16,sz*0.86)}}
+  const t=$('#hat-t');t.textContent=fmt(trials);$('#hat-p').innerHTML=trials?((der/trials)*100).toFixed(2)+'%':'–';$('#hat-x').textContent=(exact(n)*100).toFixed(2)+'%';$('#hat-nl').textContent=n;
+},tick(dt){if(speed===1){acc+=dt;if(acc<450)return;acc=0;this.run(1)}else this.run(speed===10?20:400);this.draw()},
+run(k){for(let r=0;r<k;r++){shuffle();trials++;if(perm.every((v,i)=>v!==i))der++}}};
+shuffle();reg(o);playBtn($('#hat-play'),o,'Run parties','Pause');
+sl.oninput=()=>{n=+sl.value;trials=der=0;shuffle();o.draw()};
+$('#hat-speed').onclick=e=>{speed=speed===1?10:speed===10?100:1;e.target.textContent='Speed ×'+speed};
+$('#hat-reset').onclick=()=>{trials=der=0;shuffle();o.draw()};
+}catch(e){console.error(e)}
+
+/* Euler */
+try{
+const svg=$('#f-eu svg'),box=svg.parentElement,sl=$('#eu-n');
+const nOf=v=>Math.max(1,Math.round(10**(v/333)));
+const o={box,v:389,draw(){
+  const W=box.clientWidth,H=box.clientHeight,n=nOf(this.v),pts=[[1,0]];let re=1,im=0;const sr=1,si=Math.PI/n;
+  for(let k=0;k<n;k++){const r2=re*sr-im*si,i2=re*si+im*sr;re=r2;im=i2;pts.push([re,im])}
+  let b=[-1.3,1.3,-0.5,1.3];const show=pts.slice(0,Math.min(pts.length,200));pts.forEach(([x,y])=>{b[0]=Math.min(b[0],x);b[1]=Math.max(b[1],x);b[2]=Math.min(b[2],y);b[3]=Math.max(b[3],y)});
+  const pad=24,sc=Math.min((W-2*pad)/(b[1]-b[0]),(H-2*pad)/(b[3]-b[2])),ox=W/2-(b[0]+b[1])/2*sc,oy=H/2+(b[2]+b[3])/2*sc,X=x=>ox+x*sc,Y=y=>oy-y*sc;
+  let h=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H}" stroke="var(--line)"/>`;
+  h+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="none" stroke="var(--ink)" stroke-dasharray="5 5" opacity=".5"/>`;
+  h+=`<polyline points="${pts.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(n<=60)h+=pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" fill="var(--red)"/>`).join('');
+  h+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="var(--blue)"/>`+svgT(X(1)+10,Y(0)+18,'1','start','var(--blue)','font-weight="700"');
+  h+=`<circle cx="${X(-1)}" cy="${Y(0)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>`+svgT(X(-1)-10,Y(0)+18,'−1','end','var(--ink)','font-weight="700"');
+  h+=`<circle cx="${X(re)}" cy="${Y(im)}" r="7" fill="var(--red)"/>`;
+  svg.innerHTML=h;$('#eu-nl').textContent=fmt(n);sl.value=this.v;
+  $('#eu-v').innerHTML=`${re.toFixed(4)} ${im<0?'−':'+'} ${Math.abs(im).toFixed(4)}i`;
+},tick(dt){this.v+=dt*0.08;if(this.v>=1000){this.v=1000;this.setPlay(false)}this.draw()},onPlay(){if(this.v>=999)this.v=0}};
+reg(o);sl.oninput=()=>{o.v=+sl.value;o.draw()};playBtn($('#eu-play'),o,'Play','Pause');
+}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>

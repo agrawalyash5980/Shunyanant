@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drawing with circles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+body{--story:var(--blue)}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:14px}
+.draw canvas{cursor:crosshair;touch-action:none}
+</style>
+</head>
+<body>
+<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">Drawing with circles</span><a href="sunflower.html">Next: The most irrational number →</a><span class="progress"></span></nav>
+
+<header class="hero t-blue gut">
+  <div class="hero-in">
+    <div>
+      <h1>Drawing with circles</h1>
+      <p class="dek">Stack spinning wheels on spinning wheels and the last one can draw anything: a star, a heart, the letter π, or a doodle you make yourself.</p>
+      <p class="meta">5 chapters · about 10 minutes</p>
+      <ul class="toc">
+        <li><a href="#ptolemy">Wheels in the sky</a></li>
+        <li><a href="#heat">Fourier's outrageous claim</a></li>
+        <li><a href="#spin">A wave is a spinning circle</a></li>
+        <li><a href="#draw">Drawing anything</a></li>
+        <li><a href="#today">Circles in your pocket</a></li>
+      </ul>
+    </div>
+    <div class="fig" data-cover="fourier"><canvas></canvas></div>
+  </div>
+</header>
+
+<section class="ch gut" id="ptolemy">
+  <div class="prose">
+    <p class="when">Alexandria, about AD 150</p>
+    <h2>Wheels in the sky</h2>
+    <p class="dc">Watch Mars for a few months and something odd happens. It drifts east across the stars, night after night, then slows, stops, and loops backwards before going on its way.</p>
+    <p>The astronomer Claudius Ptolemy explained the loop with a wheel riding on a wheel. Mars sits on a small circle, the epicycle, whose centre travels around a big circle around the Earth. Change the small wheel and watch the loops change.</p>
+  </div>
+  <figure class="fb" id="f-pt">
+    <div class="fig" style="height:420px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab">Small wheel size <b id="pt-rl">0.35</b></span>
+      <input type="range" id="pt-r" min="0" max="80" value="35" aria-label="Epicycle size">
+    </div>
+    <div class="ctl">
+      <span class="lab">Small wheel spins <b id="pt-kl">6</b>× faster</span>
+      <input type="range" id="pt-k" min="2" max="14" value="6" aria-label="Epicycle speed">
+      <button class="btn" id="pt-play">Pause</button>
+    </div>
+    <figcaption>The blue dot is the Earth. The red trail is the path of the planet. The faint line shows which way an observer on Earth would look.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Ptolemy's model was wrong about the universe: the planets go around the Sun, not the Earth. But it was right about something deeper. Circles riding on circles can make surprisingly complicated paths. To match the sky better, later astronomers kept adding more circles. Nobody guessed how far that idea could go.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="heat">
+  <div class="prose">
+    <p class="when">Grenoble, 1807</p>
+    <h2>Fourier's outrageous claim</h2>
+    <p class="dc">Joseph Fourier was studying how heat spreads through a metal bar. To solve the problem, he claimed that any wave at all, even one with sharp corners, could be built by adding up smooth sine waves.</p>
+    <p>The great mathematicians in Paris did not believe him. A square wave jumps straight up and straight down; how could gentle curves ever make a corner? Add the waves one at a time and see.</p>
+  </div>
+  <figure class="fb" id="f-sq">
+    <div class="fig" style="height:340px"><svg></svg></div>
+    <div class="ctl">
+      <span class="lab"><b id="sq-nl">3</b> sine waves added</span>
+      <input type="range" id="sq-n" min="1" max="60" value="3" aria-label="Number of sine waves">
+      <button class="btn" id="sq-play">Add them one by one</button>
+    </div>
+    <figcaption>The dashed line is the square wave. Thin coloured lines are the first few ingredients: waves 1, 3, 5, 7 … times as fast, each smaller than the last. The thick red line is their sum.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Fourier was right. With enough waves the sum hugs the square more and more closely. One stubborn detail remains: a small overshoot near every jump, about 9% too high, that never goes away however many waves you add. It is called the Gibbs phenomenon, and engineers still design around it today.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="spin">
+  <div class="prose">
+    <p class="when">The missing link</p>
+    <h2>A wave is a spinning circle</h2>
+    <p class="dc">Here is how Ptolemy's wheels and Fourier's waves connect. Spin a point around a circle and track only its height. That height, drawn over time, is a sine wave.</p>
+    <p>So each of Fourier's waves is really a spinning circle. Put the circles on each other's rims, the way Ptolemy did, and the tip traces their sum.</p>
+  </div>
+  <figure class="fb" id="f-spin">
+    <div class="fig" style="height:320px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab"><b id="spin-nl">4</b> circles</span>
+      <input type="range" id="spin-n" min="1" max="30" value="4" aria-label="Number of circles">
+      <button class="btn" id="spin-play">Pause</button>
+    </div>
+    <figcaption>The circles on the left spin at 1, 3, 5, 7 … times the speed of the first. The height of the red dot is written out to the right as time passes.</figcaption>
+  </figure>
+</section>
+
+<section class="ch gut" id="draw">
+  <div class="prose">
+    <p class="when">Into two dimensions</p>
+    <h2>Drawing anything</h2>
+    <p class="dc">A wave only moves up and down. Let the tip of the chain move freely across the page, and the circles can trace any closed shape. A computer works out the size, speed and starting angle of every circle in a fraction of a second.</p>
+    <p>Pick a shape, or draw your own with your finger or mouse. Then take circles away and watch the drawing melt.</p>
+  </div>
+  <figure class="fb" id="f-fou" style="max-width:1160px">
+    <div class="split">
+      <div class="fig" style="height:520px;background:var(--panel);border:1px solid var(--line)"><canvas></canvas><span class="hint" id="fou-hint" hidden>Draw one closed shape in a single stroke</span></div>
+      <div class="side">
+        <div class="ctl" id="fou-shapes">
+          <button class="btn on" data-s="pi">π</button>
+          <button class="btn" data-s="heart">Heart</button>
+          <button class="btn" data-s="star">Star</button>
+          <button class="btn" data-s="square">Square</button>
+          <button class="btn" data-s="inf">Infinity</button>
+          <button class="btn" id="fou-draw">Draw your own</button>
+        </div>
+        <div class="ctl">
+          <span class="lab"><b id="fou-kl">40</b> of 256 circles</span>
+          <input type="range" id="fou-k" min="0" max="100" value="67" aria-label="Number of circles">
+        </div>
+        <div class="ctl">
+          <button class="btn" id="fou-play">Pause</button>
+          <button class="btn" data-k="3">3 circles</button>
+          <button class="btn" data-k="12">12</button>
+          <button class="btn" data-k="256">All 256</button>
+        </div>
+        <div>
+          <span class="lab">Circle sizes, largest first. Red ones are in use.</span>
+          <div class="fig" style="height:110px;margin-top:6px"><canvas id="fou-spec"></canvas></div>
+        </div>
+        <p class="lab" style="white-space:normal;margin:0">Notice how few circles carry most of the shape. The tiny ones only sharpen corners.</p>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="ch gut" id="today">
+  <div class="prose">
+    <p class="when">Right now</p>
+    <h2>Circles in your pocket</h2>
+    <p class="dc">That last observation, that a few big circles carry most of the picture, is the secret behind modern compression.</p>
+    <p>A JPEG photo breaks each small block of the image into waves and throws away the tiny ones your eye will not miss. An MP3 does the same with sound. Your phone's radio separates one call from thousands of others by listening for its particular frequencies. MRI scanners rebuild pictures of the inside of your body from waves.</p>
+    <p class="pull">Fourier set out to understand a warm metal bar. He ended up describing almost every signal we send.</p>
+    <p>And the wheels Ptolemy put in the sky? They were never really wrong. They were the first Fourier series, eighteen centuries early.</p>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:20px 48px">
+  <a class="next t-yel" href="sunflower.html">
+    <div class="ct"><span>Next story</span><h2>The most irrational number</h2><p>Rabbits, ratios and a sunflower's packing problem.</p></div>
+    <div class="fig" data-cover="sunflower"><canvas></canvas></div>
+  </a>
+</section>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script>
+{
+const {$,$$,TAU,reduce,P,rgba,fit,reg,playBtn,svgT}=MV;
+const {norm,resample,dft,posAt,shapes}=MV.F;
+
+/* Ptolemy */
+try{
+const box=$('#f-pt .fig'),cv=$('canvas',box),sr=$('#pt-r'),sk=$('#pt-k');let trail=[];
+const o={box,t:0,playing:!reduce,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);
+  const rr=+sr.value/100,k=+sk.value,S=Math.min(W,H)/2-12,R=S/(1+rr),r=R*rr,cx=W/2,cy=H/2,a=this.t,ex=cx+R*Math.cos(a),ey=cy-R*Math.sin(a),px=ex+r*Math.cos(k*a),py=ey-r*Math.sin(k*a);
+  c.strokeStyle=rgba('ink',.18);c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();
+  if(trail.length>1){c.lineWidth=2.5;c.lineJoin='round';c.strokeStyle=P.red;c.beginPath();trail.forEach(([x,y],i)=>{const X=cx+x*S,Y=cy+y*S;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke()}
+  c.strokeStyle=rgba('ink',.5);c.lineWidth=1.2;c.beginPath();c.moveTo(cx,cy);c.lineTo(ex,ey);c.lineTo(px,py);c.stroke();
+  c.strokeStyle=rgba('blue',.6);c.lineWidth=1.5;c.beginPath();c.arc(ex,ey,r,0,TAU);c.stroke();
+  c.strokeStyle=rgba('blue',.25);c.setLineDash([4,5]);c.beginPath();c.moveTo(cx,cy);const L=2.2*S,dx=px-cx,dy=py-cy,dl=Math.hypot(dx,dy)||1;c.lineTo(cx+dx/dl*L,cy+dy/dl*L);c.stroke();c.setLineDash([]);
+  c.fillStyle=P.blue;c.beginPath();c.arc(cx,cy,9,0,TAU);c.fill();
+  c.fillStyle=P.red;c.beginPath();c.arc(px,py,7,0,TAU);c.fill();
+  c.fillStyle=P.ink;c.font='600 13px Instrument Sans,sans-serif';c.textAlign='center';c.fillText('Earth',cx,cy+26);
+  this.p=[(px-cx)/S,(py-cy)/S];
+},tick(dt){this.t+=dt/2200;this.draw();trail.push(this.p);if(trail.length>900)trail.shift()}};
+reg(o);playBtn($('#pt-play'),o,'Play','Pause');o.setPlay(!reduce);
+const upd=()=>{$('#pt-rl').textContent=(sr.value/100).toFixed(2);$('#pt-kl').textContent=sk.value;trail=[];o.draw()};
+sr.oninput=upd;sk.oninput=upd;
+}catch(e){console.error(e)}
+
+/* square wave */
+try{
+const svg=$('#f-sq svg'),box=svg.parentElement,sl=$('#sq-n');let acc=0;
+const cols=['blue','yellow','ink','mute'];
+const o={box,n:3,draw(){
+  const W=box.clientWidth,H=box.clientHeight,m={l:16,r:16,t:20,b:20},X=x=>m.l+x/(4*Math.PI)*(W-m.l-m.r),Y=y=>H/2-y*(H-m.t-m.b)/2.6;
+  const f=(x,n)=>{let s=0;for(let j=0;j<n;j++){const h=2*j+1;s+=4/Math.PI*Math.sin(h*x)/h}return s};
+  const N=Math.min(900,Math.max(300,W));
+  let h=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  h+=`<path d="M${X(0)},${Y(0)}V${Y(1)}H${X(Math.PI)}V${Y(-1)}H${X(2*Math.PI)}V${Y(1)}H${X(3*Math.PI)}V${Y(-1)}H${X(4*Math.PI)}V${Y(0)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  for(let j=0;j<Math.min(this.n,4);j++){const hh=2*j+1;let d='';for(let i=0;i<=N;i++){const x=4*Math.PI*i/N;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(4/Math.PI*Math.sin(hh*x)/hh).toFixed(1)}h+=`<path d="${d}" fill="none" stroke="var(--${cols[j]})" stroke-width="1.5" opacity=".7"/>`}
+  let d='',mx=0;for(let i=0;i<=N;i++){const x=4*Math.PI*i/N,y=f(x,this.n);mx=Math.max(mx,y);d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)}
+  h+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+  if(this.n>=8)h+=svgT(X(Math.PI*0.08)+6,Y(mx)-8,`overshoot ${((mx-1)*100).toFixed(0)}%`,'start','var(--red)','font-weight="600" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"');
+  svg.innerHTML=h;$('#sq-nl').textContent=this.n;sl.value=this.n;
+},tick(dt){acc+=dt;if(acc>260){acc=0;this.n++;if(this.n>=60){this.n=60;this.setPlay(false)}this.draw()}},onPlay(){if(this.n>=60)this.n=1}};
+reg(o);sl.oninput=()=>{o.n=+sl.value;o.draw()};playBtn($('#sq-play'),o,'Add them one by one','Pause');
+}catch(e){console.error(e)}
+
+/* spinning circles -> wave */
+try{
+const box=$('#f-spin .fig'),cv=$('canvas',box),sl=$('#spin-n');let wave=[];
+const o={box,t:0,n:4,playing:!reduce,draw(){
+  const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);
+  const A=H*0.3,cx=Math.min(W*0.22,A*1.35+20),cy=H/2,wx=cx+A*1.45;let x=cx,y=cy;
+  for(let j=0;j<this.n;j++){const h=2*j+1,r=A*4/(Math.PI*h),a=h*this.t;c.strokeStyle=rgba('blue',j<3?.6:.3);c.lineWidth=1.4;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();
+    const nx=x+r*Math.cos(a),ny=y-r*Math.sin(a);c.strokeStyle=rgba('ink',.6);c.beginPath();c.moveTo(x,y);c.lineTo(nx,ny);c.stroke();x=nx;y=ny}
+  c.fillStyle=P.red;c.beginPath();c.arc(x,y,6,0,TAU);c.fill();
+  c.strokeStyle=rgba('red',.5);c.setLineDash([3,4]);c.beginPath();c.moveTo(x,y);c.lineTo(wx,y);c.stroke();c.setLineDash([]);
+  c.strokeStyle=rgba('ink',.2);c.beginPath();c.moveTo(wx,cy);c.lineTo(W-8,cy);c.stroke();
+  this.y=(y-cy)/A;
+  c.strokeStyle=P.red;c.lineWidth=2.5;c.beginPath();wave.forEach((v,i)=>{const X=wx+i*1.5;if(X>W-8)return;i?c.lineTo(X,cy+v*A):c.moveTo(X,cy+v*A)});c.stroke();
+  $('#spin-nl').textContent=this.n;
+},tick(dt){this.t+=dt/900;this.draw();wave.unshift(this.y);if(wave.length>1200)wave.pop()}};
+reg(o);playBtn($('#spin-play'),o,'Play','Pause');o.setPlay(!reduce);
+sl.oninput=()=>{o.n=+sl.value;wave=[];o.draw()};
+}catch(e){console.error(e)}
+
+/* 2D epicycles */
+try{
+const box=$('#f-fou .split>.fig'),cv=$('canvas',box),spc=$('#fou-spec'),sl=$('#fou-k'),N=256;
+let path=[],coef=[],trail=[],T=0,drawing=false,stroke=[];
+const kOf=v=>Math.max(1,Math.round(Math.pow(N,v/100)));
+const o={box,playing:!reduce,K:kOf(67),
+set(pts){path=resample(norm(pts),N);coef=dft(path);trail=[];this.draw();this.spec()},
+draw(){const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);
+  const s=Math.min(W,H)*0.4,cx=W/2,cy=H/2;
+  if(drawing){c.strokeStyle=P.red;c.lineWidth=3;c.lineCap='round';c.beginPath();stroke.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();return}
+  c.strokeStyle=rgba('mute',.35);c.lineWidth=1.5;c.setLineDash([3,5]);c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(cx+x*s,cy+y*s):c.moveTo(cx+x*s,cy+y*s));c.closePath();c.stroke();c.setLineDash([]);
+  const t=T%1;let x=cx,y=cy;
+  for(let i=0;i<this.K;i++){const k=coef[i],a=TAU*k.f*t+k.ph,r=k.amp*s;if(r>0.6){c.strokeStyle=rgba('blue',i<6?.55:.28);c.lineWidth=i<6?1.5:1;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke()}
+    const nx=x+r*Math.cos(a),ny=y+r*Math.sin(a);c.strokeStyle=rgba('ink',.6);c.lineWidth=1.2;c.beginPath();c.moveTo(x,y);c.lineTo(nx,ny);c.stroke();x=nx;y=ny}
+  if(trail.length>1){c.lineCap='round';c.lineJoin='round';for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i];c.strokeStyle=rgba('red',0.25+0.75*i/trail.length);c.lineWidth=3;c.beginPath();c.moveTo(cx+a[1]*s,cy+a[2]*s);c.lineTo(cx+b[1]*s,cy+b[2]*s);c.stroke()}}
+  c.fillStyle=P.red;c.beginPath();c.arc(x,y,5,0,TAU);c.fill();
+  $('#fou-kl').textContent=this.K},
+spec(){const {c,W,H}=fit(spc);c.clearRect(0,0,W,H);const M=Math.min(N,90),bw=W/M,mx=Math.sqrt(coef[0]?coef[0].amp:1);
+  for(let i=0;i<M;i++){const h=Math.max(1,Math.sqrt(coef[i].amp)/mx*(H-4));c.fillStyle=i<this.K?P.red:rgba('mute',.45);c.fillRect(i*bw+0.5,H-h,Math.max(1,bw-1.5),h)}},
+tick(dt){T+=dt/9000;const p=posAt(coef,this.K,T%1);trail.push([T,p[0],p[1]]);while(trail.length&&T-trail[0][0]>0.985)trail.shift();this.draw()}};
+reg(o);o.set(shapes.pi());
+const ro2=new ResizeObserver(()=>o.spec());ro2.observe(spc.parentElement);
+playBtn($('#fou-play'),o,'Play','Pause');o.setPlay(!reduce);
+sl.oninput=()=>{o.K=kOf(+sl.value);trail=[];o.draw();o.spec()};
+$$('#f-fou [data-k]').forEach(b=>b.onclick=()=>{o.K=+b.dataset.k;sl.value=Math.round(Math.log(o.K)/Math.log(N)*100);trail=[];o.draw();o.spec()});
+const shapeBtns=$$('#fou-shapes .btn'),pick=b=>shapeBtns.forEach(x=>x.classList.toggle('on',x===b));
+$$('#f-fou [data-s]').forEach(b=>b.onclick=()=>{drawing=false;box.classList.remove('draw');$('#fou-hint').hidden=true;pick(b);o.set(shapes[b.dataset.s]())});
+$('#fou-draw').onclick=e=>{drawing=true;stroke=[];box.classList.add('draw');$('#fou-hint').hidden=false;pick(e.target);o.draw()};
+const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};let down=false;
+cv.addEventListener('pointerdown',e=>{if(!drawing)return;down=true;stroke=[pt(e)];cv.setPointerCapture(e.pointerId);$('#fou-hint').hidden=true});
+cv.addEventListener('pointermove',e=>{if(!drawing||!down)return;const p=pt(e),l=stroke[stroke.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>2){stroke.push(p);o.draw()}});
+cv.addEventListener('pointerup',()=>{if(!drawing||!down)return;down=false;if(stroke.length>8){drawing=false;box.classList.remove('draw');o.set(stroke);if(!o.playing)o.setPlay(true)}else $('#fou-hint').hidden=false});
+}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>
