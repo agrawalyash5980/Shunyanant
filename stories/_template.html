@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 1. Copy this file to stories/<your-id>.html and set the title. -->
+<title>Story title</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<style>
+/* Accent for drop caps, chapter dates and the reading bar: var(--red), var(--blue), var(--yellow) or var(--ink). */
+body{--story:var(--red)}
+</style>
+</head>
+<!-- 2. data-story must match the id of this story's entry in assets/js/stories.js. -->
+<body data-story="your-id">
+<!-- Filled in from the registry: back link, story title, next story. -->
+<nav class="bar gut" id="site-bar"></nav>
+
+<!-- 3. Hero colour: t-red, t-blue, t-yel, t-ink or t-paper (match `theme` in the registry). -->
+<header class="hero t-red gut">
+  <div class="hero-in">
+    <div>
+      <h1>Story title</h1>
+      <p class="dek">One or two sentences that make someone want to read on.</p>
+      <p class="meta">2 chapters · about 5 minutes</p>
+      <ul class="toc">
+        <li><a href="#first">First chapter title</a></li>
+        <li><a href="#second">Second chapter title</a></li>
+      </ul>
+    </div>
+    <!-- "auto" uses the story's cover from the registry, or a generated spirograph. -->
+    <div class="fig" data-cover="auto"><canvas></canvas></div>
+  </div>
+</header>
+
+<!-- 4. One <section class="ch"> per chapter: prose, then a figure, then more prose. -->
+<section class="ch gut" id="first">
+  <div class="prose">
+    <p class="when">Place, year</p>
+    <h2>First chapter title</h2>
+    <p class="dc">The first paragraph gets a drop cap. Set the scene: who, where, and what question they were trying to answer.</p>
+  </div>
+  <figure class="fb" id="f-wave">
+    <div class="fig" style="height:300px"><canvas></canvas></div>
+    <div class="ctl">
+      <span class="lab">Frequency <b id="wave-fl">3</b></span>
+      <input type="range" id="wave-f" min="1" max="12" value="3" aria-label="Frequency">
+      <button class="btn" id="wave-play">Play</button>
+    </div>
+    <figcaption>Say what the reader is looking at and what to try.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Explain what the figure just showed.</p>
+  </div>
+</section>
+
+<section class="ch gut" id="second">
+  <div class="prose">
+    <p class="when">Later</p>
+    <h2>Second chapter title</h2>
+    <p class="dc">Carry the story forward.</p>
+    <p class="pull">A pull quote for the line you want remembered.</p>
+  </div>
+</section>
+
+<!-- Filled in from the registry: the next story's card. -->
+<section class="gut" id="site-next" style="padding-block:20px 48px"></section>
+<footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script src="../assets/js/stories.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+{
+/* Helpers from common.js: fit(canvas) sizes a canvas for sharp drawing; reg(o) redraws o on
+   resize and theme change, and calls o.tick(dt) every frame while o.playing and on screen;
+   playBtn(button, o, 'Play', 'Pause') wires a play button. P holds the theme colours. */
+const {$,TAU,P,fit,reg,playBtn}=MV;
+try{
+  const box=$('#f-wave .fig'),cv=$('canvas',box),sl=$('#wave-f');
+  const o={box,t:0,draw(){
+    const g=this.g||(this.g=fit(cv)),{c,W,H}=g,f=+sl.value;c.clearRect(0,0,W,H);
+    c.strokeStyle=P.red;c.lineWidth=3;c.beginPath();
+    for(let x=0;x<=W;x+=2){const y=H/2+Math.sin(x/W*TAU*f-this.t)*H*0.35;x?c.lineTo(x,y):c.moveTo(x,y)}
+    c.stroke();$('#wave-fl').textContent=f;
+  },tick(dt){this.t+=dt/300;this.draw()}};
+  reg(o);sl.oninput=()=>o.draw();playBtn($('#wave-play'),o,'Play','Pause');
+}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>
