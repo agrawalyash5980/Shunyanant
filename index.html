@@ -4,59 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shunyanant · from zero to infinity</title>
-<meta name="description" content="Shunyanant: illustrated, interactive stories about mathematics, from zero to infinity.">
+<meta name="description" content="Shunyanant: mathematics you can see and play with, from zero to infinity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/common.css">
 <style>
-html,body{height:100%}
-.home{min-height:100%;display:grid;grid-template-rows:1fr auto}
-.stage{max-width:1280px;width:100%;margin:0 auto;display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr);align-items:center;padding-block:clamp(28px,5vw,48px)}
-@media(min-width:940px){.stage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.word{font:400 clamp(56px,10vw,136px)/.92 'Libre Caslon Display',Georgia,serif;letter-spacing:-.025em;margin:0}
-.dev{font:400 clamp(24px,3vw,34px)/1.3 'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;margin:14px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.dev span{display:inline-flex;align-items:baseline;gap:10px}
-.dev i{font:500 15px 'Instrument Sans',sans-serif;font-style:normal;color:var(--mute)}
-.dev .arrow{color:var(--red);font-family:'Instrument Sans',sans-serif}
-.lede{font:clamp(19px,2vw,22px)/1.55 'Libre Caslon Text',Georgia,serif;max-width:32ch;margin:22px 0 0}
-.go{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:var(--red);color:#fff;text-decoration:none;font:600 17px 'Instrument Sans',sans-serif;padding:0 26px;min-height:56px;border-radius:999px;transition:transform .15s,background .15s}
-.go:hover{transform:translateX(3px);background:color-mix(in srgb,var(--red) 85%,#000)}
-.go:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.inside{font-size:14px;color:var(--mute);margin-top:16px}
-.art{position:relative;height:min(78svh,700px);min-height:380px}
-.art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media(max-width:939px){.art{height:min(100vw,560px);min-height:340px}}
-.foot{max-width:1280px;width:100%;margin:0 auto;padding-block:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){.go{transition:none}.go:hover{transform:none}}
-.art-wrap{display:flex;flex-direction:column;gap:6px}
-.art-note{margin:0 auto;max-width:46ch;text-align:center;font-size:14px;color:var(--mute)}
-.art-note .cap{display:block;min-height:1.4em;color:var(--ink);font-weight:600}
-.inside a{color:var(--ink)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sr a:focus{position:static}
+/* The first screen is one red field: masthead, the spiral, and the way in. */
+.sky{background:var(--bred);color:#fff;padding-block:calc(env(safe-area-inset-top,0px) + 18px) 26px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.sky-in{max-width:1320px;margin:0 auto;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 15px 'Instrument Sans',sans-serif}
+.top a{color:#fff;text-decoration:none;padding:10px 0}
+.top a:hover{text-decoration:underline}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 28px;border-bottom:2px solid rgba(255,255,255,.85);padding-bottom:10px}
+.mast h1{font-size:clamp(58px,11.5vw,168px);line-height:.88;letter-spacing:-.03em}
+.dev{font:400 clamp(22px,2.8vw,36px)/1.2 'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;margin:0;white-space:nowrap}
+.dev span{color:#f7c325;font-family:'Instrument Sans',sans-serif;padding:0 .35em}
+.stage{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:980px){.stage{grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,17rem)}}
+#spiral{position:relative;height:clamp(340px,62svh,680px);touch-action:pan-y;cursor:grab}
+#spiral:active{cursor:grabbing}
+#spiral canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#spiral canvas:focus-visible{outline:3px solid #f7c325;outline-offset:-3px}
+.side{display:flex;flex-direction:column;gap:14px}
+.lede{font:clamp(19px,1.8vw,21px)/1.5 'Libre Caslon Text',Georgia,serif;margin:0}
+.go{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:#fff;color:#17140f;text-decoration:none;font:600 17px 'Instrument Sans',sans-serif;padding:0 26px;min-height:56px;border-radius:999px}
+.go:hover{background:#f7c325}
+.go:focus-visible{outline:3px solid #f7c325;outline-offset:3px}
+.now{font:400 clamp(24px,2.6vw,32px)/1.15 'Libre Caslon Display',serif;margin:0;min-height:2.3em}
+.nx{font-size:15px;margin:0;opacity:.9;min-height:3em}
+.sky .btn{color:#fff;border-color:rgba(255,255,255,.85);min-height:38px}
+.sky .btn:hover{background:rgba(255,255,255,.12)}
+.sky .btn:focus-visible{outline-color:#f7c325}
+.drag-hint{font-size:14px;opacity:.85;margin:0}
+@media(max-width:979px){.stage .side:last-child{order:3}}
+/* Below: how to read the spiral */
+.read-band{padding-block:clamp(36px,6vw,72px)}
+.read-in{max-width:1320px;margin:0 auto}
+.read-in h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:26px;max-width:22ch}
+.facts{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.fact svg{width:100%;height:120px;display:block;margin-bottom:14px}
+.fact h3{font-size:24px;margin-bottom:8px}
+.fact p{margin:0;font:17px/1.6 'Libre Caslon Text',Georgia,serif;color:var(--ink)}
+.closing{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:2px solid var(--ink);padding-top:22px}
+.closing p{margin:0;font:clamp(22px,2.6vw,30px)/1.3 'Libre Caslon Display',serif;max-width:30ch}
+.closing a{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font:600 16px 'Instrument Sans',sans-serif;padding:0 24px;min-height:52px;border-radius:999px}
+.closing a:hover{background:color-mix(in srgb,var(--red) 85%,#000)}
 </style>
 </head>
 <body>
-<div class="home">
-  <main class="stage gut">
-    <div>
-      <h1 class="word">Shunyanant</h1>
-      <p class="dev"><span>शून्य <i>zero</i></span><span class="arrow">→</span><span>अनंत <i>infinity</i></span></p>
-      <p class="lede">Everything between zero and infinity is mathematics. Here you can watch it move: illustrated stories with drawings you can drag, play and break.</p>
-      <a class="go" href="stories/index.html">Read the stories <span aria-hidden="true">→</span></a>
-      <p class="inside" id="home-inside"></p>
+<section class="sky gut">
+  <div class="sky-in">
+    <div class="top"><span>Mathematics you can see</span><a href="stories/index.html">Stories →</a></div>
+    <div class="mast">
+      <h1>Shunyanant</h1>
+      <p class="dev">शून्य<span>→</span>अनंत</p>
     </div>
-    <div class="art-wrap">
-      <div class="art" id="home-art" role="img" aria-label="A red line drawn by spinning circles changes between the digit zero and the infinity sign. Around it, every story sits as a small moving picture in a golden-angle spiral."><canvas></canvas></div>
-      <p class="art-note">Every story is a seed in this spiral, placed by the golden angle like the seeds of a sunflower. It grows each time a new story is published. <span id="home-cap" class="cap"></span></p>
-      <ul class="sr" id="home-list" aria-label="Stories"></ul>
+    <div class="stage">
+      <div class="side">
+        <p class="lede">From zero to infinity, everything in between is mathematics. This is a place to watch it move.</p>
+        <a class="go" href="stories/index.html">Read the stories <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="spiral" aria-label="A logarithmic spiral of numbers. Each turn is ten times bigger than the last. Famous numbers are marked along it, and the view travels outward from zero towards infinity. Drag sideways or use the arrow keys to travel."><canvas tabindex="0"></canvas></div>
+      <div class="side" aria-live="polite">
+        <p class="now" id="depth">Setting off from zero</p>
+        <p class="nx" id="next"></p>
+        <div class="ctl">
+          <button class="btn" id="sp-play">Pause</button>
+          <button class="btn" id="sp-speed">Speed ×1</button>
+          <button class="btn" id="sp-zero">Back to 0</button>
+        </div>
+        <p class="drag-hint">Drag the spiral sideways to travel.</p>
+      </div>
     </div>
-  </main>
-  <footer class="foot gut"><span>Shunyanant</span><a href="stories/index.html">All stories</a></footer>
-</div>
+  </div>
+</section>
+
+<section class="read-band gut">
+  <div class="read-in">
+    <h2>How to read the spiral</h2>
+    <div class="facts">
+      <div class="fact">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><line x1="150" y1="62" x2="150" y2="6" stroke="var(--ink)" stroke-dasharray="3 5"/><circle cx="150" cy="62" r="12" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="150" cy="62" r="28" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="150" cy="62" r="50" fill="none" stroke="var(--red)" stroke-width="3"/><g font-size="13" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px"><text x="157" y="47" fill="var(--ink)">1</text><text x="157" y="31" fill="var(--ink)">10</text><text x="157" y="9" fill="var(--red)" font-weight="700">100</text></g></svg>
+        <h3>Each turn is ten times bigger</h3>
+        <p>Go once around and the numbers grow tenfold. 1 to 10 takes one turn; 10 to 100 takes the next. That is how a googol, a 1 with a hundred zeros, fits in a hundred turns.</p>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><line x1="150" y1="112" x2="150" y2="8" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 5"/><g font-size="13" fill="var(--ink)"><circle cx="150" cy="96" r="5" fill="var(--blue)"/><text x="162" y="100">3</text><circle cx="150" cy="66" r="5" fill="var(--blue)"/><text x="162" y="70">30</text><circle cx="150" cy="36" r="5" fill="var(--blue)"/><text x="162" y="40">300</text></g></svg>
+        <h3>Same digits, same direction</h3>
+        <p>Every power of ten sits on the ray pointing straight up. In the same way, 3, 30 and 300 share a ray, and so do 2, 20 and 200: a number's direction is set by its leading digits, its distance by how many digits it has.</p>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><circle cx="150" cy="60" r="54" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/><circle cx="150" cy="60" r="16" fill="var(--ink)"/><text x="150" y="66" text-anchor="middle" font-size="18" fill="var(--bg)" font-family="Libre Caslon Display,serif">0</text><text x="214" y="22" font-size="22" fill="var(--red)" font-family="Libre Caslon Display,serif">∞</text></svg>
+        <h3>Zero inside, infinity outside</h3>
+        <p>As you travel, the numbers you have passed shrink into the zero at the centre and new ones arrive from the edge. You can travel as long as you like; the edge never gets closer. Infinity is a direction, not a place.</p>
+      </div>
+    </div>
+    <div class="closing">
+      <p>Every story here starts with a question and ends with something you can play with.</p>
+      <a href="stories/index.html">Read the stories <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<footer class="gut"><div style="max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Shunyanant · शून्य से अनंत तक</span><a href="stories/index.html">All stories</a></div></footer>
 <script src="assets/js/common.js"></script>
-<script src="assets/js/covers.js"></script>
-<script src="assets/js/stories.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>
