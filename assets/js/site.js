@@ -32,4 +32,24 @@ if(id){
   if(slot&&nx){slot.innerHTML=`<a class="next ${theme(nx).cls}" href="${url(nx.href)}"><div class="ct"><span>Next story</span><h2>${esc(nx.title)}</h2><p>${esc(nx.blurb)}</p></div><div class="fig"><canvas></canvas></div></a>`;MV.cover($('.fig',slot),coverOf(nx),nx)}
 }
 
+/* ---------- library ---------- */
+const lib=$('#library');
+if(lib){
+  const sorted=[...ALL].sort((a,b)=>a===newest?-1:b===newest?1:0);
+  lib.innerHTML=sorted.map(s=>`<a class="card ${theme(s).cls}${s===newest?' feat':''}" href="${url(s.href)}" data-id="${esc(s.id)}" data-topics="${esc((s.topics||[]).join('|'))}" data-text="${esc((s.title+' '+(s.blurb||'')+' '+(s.topics||[]).join(' ')).toLowerCase())}">
+    <div class="fig"><canvas></canvas></div>
+    <div class="ct">${s===newest&&ALL.length>1?'<span class="m">Newest story</span>':''}<h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><span class="m">${esc(meta(s))}</span></div></a>`).join('')+
+    `<p class="empty" id="lib-empty" hidden>No stories match that yet.</p>`;
+  $$('.card',lib).forEach(el=>{const s=ALL.find(x=>x.id===el.dataset.id);MV.cover($('.fig',el),coverOf(s),s)});
+  const count=$('#lib-count');if(count)count.textContent=`${ALL.length} ${ALL.length===1?'story':'stories'}`;
+  const topics=[...new Set(ALL.flatMap(s=>s.topics||[]))].sort();
+  const chips=$('#lib-topics'),q=$('#lib-q');let topic='';
+  if(chips)chips.innerHTML=`<button class="btn on" data-t="">All</button>`+topics.map(t=>`<button class="btn" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const apply=()=>{const term=(q&&q.value||'').trim().toLowerCase();let shown=0;const filtering=!!(term||topic);
+    $$('.card',lib).forEach(el=>{const ok=(!topic||el.dataset.topics.split('|').includes(topic))&&(!term||el.dataset.text.includes(term));el.hidden=!ok;if(ok)shown++;el.classList.toggle('feat',!filtering&&el.dataset.id===(newest&&newest.id))});
+    $('#lib-empty').hidden=shown>0};
+  if(chips)chips.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;topic=b.dataset.t;$$('[data-t]',chips).forEach(x=>x.classList.toggle('on',x===b));apply()});
+  if(q)q.addEventListener('input',apply);
+}
+
 })();
