@@ -6,7 +6,7 @@ It is a plain static site with no build step: open `index.html` in a browser, or
 
 ## Publishing a new story
 
-You only ever touch two files: the new story page and the story list. The home page, the library and the "Next story" links update themselves.
+You only ever touch two files: the new story page and the story list. The library and the "Next story" links update themselves, and the home page doesn't list stories, so it never needs changing.
 
 1. **Copy the template.** Copy `stories/_template.html` to `stories/<id>.html`, for example `stories/fractals.html`. Follow the numbered comments in it: set the title, `<body data-story="<id>">`, the hero colour and the accent colour, then write your chapters.
 2. **Add it to the list.** Add one entry to `assets/js/stories.js`:
@@ -27,7 +27,7 @@ You only ever touch two files: the new story page and the story list. The home p
    ```
 
    Where you put the entry in the list sets the reading order for "Next story".
-3. **Commit and push.** The story now appears as a new seed in the home page spiral and as a card in the library. It also becomes the "Next story" of the entry before it.
+3. **Commit and push.** The story now appears as a card in the library, and it becomes the "Next story" of the entry before it.
 
 ### Giving a story its own cover
 
@@ -45,7 +45,7 @@ Then set `cover: 'fractals'` in the story's entry.
 ## How the site is put together
 
 ```
-index.html                Home: the Shunyanant title and the story spiral
+index.html                Home: the Shunyanant masthead and the zero-to-infinity spiral
 stories/
   index.html              Library: every story, with search and topic filters
   _template.html          Starting point for a new story
@@ -54,15 +54,16 @@ assets/
   css/common.css          Colours, type, layout; light and dark themes
   js/common.js            Helpers: canvas sizing, animation loop, theme colours, play buttons
   js/covers.js            Animated cover drawings, plus the generated spirograph
+  js/home.js              The home page spiral
   js/stories.js           The story list: the only place stories are listed
-  js/site.js              Builds the home spiral, the library and story navigation from that list
+  js/site.js              Builds the library and story navigation from that list
 ```
 
-Pages load `common.js`, `covers.js`, `stories.js` and `site.js`, in that order.
+Story pages and the library load `common.js`, `covers.js`, `stories.js` and `site.js`, in that order. The home page loads only `common.js` and `home.js`.
 
 ### The home page spiral
 
-Every story is a seed placed the way a sunflower places its seeds: seed *i* sits at radius *c*·√(*i* + *k₀*), turned by the golden angle (≈137.5°) from the one before. The spacing is recalculated to fit the screen, so the spiral looks right with one story or a hundred. The centre shows a line drawn by spinning circles that keeps changing between 0 (shunya) and ∞ (anant).
+The home page lays the numbers from 0 towards ∞ along a logarithmic spiral. A number *x* sits at turn log₁₀ *x*, so every turn is ten times bigger than the last and 1, 10, 100 … all point straight up. Its distance from the centre grows by a fixed factor per turn, so the numbers you have passed wind into the zero at the centre while bigger ones arrive from the edge. Landmarks such as π, 1729, Avogadro's number and a googol are listed in the `LM` array in `assets/js/home.js`; add one with its value, label and a short note.
 
 ## Commit messages
 
