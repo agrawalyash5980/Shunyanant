@@ -81,7 +81,7 @@ primes(c,W,H,t,k){
 MV.covers=C;
 const STILL={pi:15.5,fourier:9.4,sunflower:3,e:10,primes:9,spiro:6};
 MV.cover=(box,name,story)=>{if(!C[name])name='spiro';const cv=box.querySelector('canvas');const o={box,playing:!reduce,t:reduce?STILL[name]:0,
-  draw(){const g=this.g||(this.g=fit(cv)),s=getComputedStyle(box),k={fg:s.color,c1:s.getPropertyValue('--c1').trim()||s.color,c2:s.getPropertyValue('--c2').trim()||s.color,story};g.c.clearRect(0,0,g.W,g.H);g.c.save();C[name](g.c,g.W,g.H,this.t,k);g.c.restore()},
+  draw(){const g=this.g||(this.g=fit(cv)),s=getComputedStyle(box),k={fg:s.color,c1:s.getPropertyValue('--c1').trim()||s.color,c2:s.getPropertyValue('--c2').trim()||s.color,story};g.c.clearRect(0,0,g.W,g.H);if(g.W<24||g.H<24)return;g.c.save();C[name](g.c,g.W,g.H,this.t,k);g.c.restore()},
   tick(dt){this.t+=dt/1000;this.draw()}};return reg(o)};
 $$('[data-cover]').forEach(b=>MV.cover(b,b.dataset.cover));
 })();
