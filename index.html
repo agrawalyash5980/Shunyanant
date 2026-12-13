@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shunyanant · from zero to infinity</title>
-<meta name="description" content="Shunyanant: illustrated, interactive stories about mathematics. Watch π, circles, the golden ratio, e and the primes move.">
+<meta name="description" content="Shunyanant: illustrated, interactive stories about mathematics, from zero to infinity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/common.css">
@@ -28,6 +28,12 @@ html,body{height:100%}
 @media(max-width:939px){.art{height:min(100vw,560px);min-height:340px}}
 .foot{max-width:1280px;width:100%;margin:0 auto;padding-block:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.go{transition:none}.go:hover{transform:none}}
+.art-wrap{display:flex;flex-direction:column;gap:6px}
+.art-note{margin:0 auto;max-width:46ch;text-align:center;font-size:14px;color:var(--mute)}
+.art-note .cap{display:block;min-height:1.4em;color:var(--ink);font-weight:600}
+.inside a{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr a:focus{position:static}
 </style>
 </head>
 <body>
@@ -38,50 +44,19 @@ html,body{height:100%}
       <p class="dev"><span>शून्य <i>zero</i></span><span class="arrow">→</span><span>अनंत <i>infinity</i></span></p>
       <p class="lede">Everything between zero and infinity is mathematics. Here you can watch it move: illustrated stories with drawings you can drag, play and break.</p>
       <a class="go" href="stories/index.html">Read the stories <span aria-hidden="true">→</span></a>
-      <p class="inside">Five stories so far: π, drawing with circles, the golden ratio, e and the primes.</p>
+      <p class="inside" id="home-inside"></p>
     </div>
-    <div class="art" id="art" role="img" aria-label="A red line drawn by spinning circles morphs between the digit zero and the infinity sign, ringed by five small animated pictures, one for each story."><canvas></canvas></div>
+    <div class="art-wrap">
+      <div class="art" id="home-art" role="img" aria-label="A red line drawn by spinning circles changes between the digit zero and the infinity sign. Around it, every story sits as a small moving picture in a golden-angle spiral."><canvas></canvas></div>
+      <p class="art-note">Every story is a seed in this spiral, placed by the golden angle like the seeds of a sunflower. It grows each time a new story is published. <span id="home-cap" class="cap"></span></p>
+      <ul class="sr" id="home-list" aria-label="Stories"></ul>
+    </div>
   </main>
   <footer class="foot gut"><span>Shunyanant</span><a href="stories/index.html">All stories</a></footer>
 </div>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/covers.js"></script>
-<script>
-{
-const {$,TAU,reduce,P,rgba,fit,reg}=MV;
-const {dft}=MV.F,C=MV.covers;
-const box=$('#art'),cv=$('canvas',box);
-const S=[
- {n:'pi',name:'Chasing π',href:'stories/pi.html',bg:'#d22f28',k:{fg:'#ffffff',c1:'#f7c325',c2:'#9fc3ff'}},
- {n:'fourier',name:'Drawing with circles',href:'stories/fourier.html',bg:'#1c57a6',k:{fg:'#ffffff',c1:'#f7c325',c2:'#ff8a80'}},
- {n:'sunflower',name:'The golden angle',href:'stories/sunflower.html',bg:'#f2b705',k:{fg:'#17140f',c1:'#c8261f',c2:'#1c57a6'}},
- {n:'e',name:'Growing into e',href:'stories/e.html',bg:'#17140f',k:{fg:'#f3eee3',c1:'#f7c325',c2:'#ff5d4f'}},
- {n:'primes',name:'Prime spirals',href:'stories/primes.html',bg:'#f4efe3',k:{fg:'#17140f',c1:'#d22f28',c2:'#1c57a6'}}];
-const N=64,K=18;
-const shapeAt=m=>{const pts=[];for(let i=0;i<N;i++){const u=TAU*i/N,d=1+Math.sin(u)**2,zx=0.6*Math.sin(u),zy=-0.95*Math.cos(u),lx=1.35*Math.cos(u)/d,ly=1.35*Math.sin(u)*Math.cos(u)/d;pts.push([zx+(lx-zx)*m,zy+(ly-zy)*m])}return pts};
-const o={box,playing:!reduce,t:reduce?4:0,hot:-1,
-geo(){const {W,H}=this.g,m=Math.min(W,H),cx=W/2,cy=H/2-m*0.02,R=m*0.38,r=m*0.092;return {m,cx,cy,R,r,pos:S.map((s,i)=>{const a=-Math.PI/2+i*TAU/5+this.t*0.04;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]})}},
-draw(){const g=this.g||(this.g=fit(cv)),{c,W,H}=g;c.clearRect(0,0,W,H);const {m,cx,cy,R,r,pos}=this.geo(),t=this.t;
-  c.strokeStyle=rgba('ink',.12);c.lineWidth=1.5;c.setLineDash([2,6]);c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();c.setLineDash([]);
-  const mm=Math.max(0,Math.min(1,(Math.sin(t*0.45)*1.5+1)/2)),pts=shapeAt(mm),co=dft(pts),s=m*0.15,tt=(t/5)%1;
-  c.lineJoin='round';c.lineCap='round';c.strokeStyle=P.red;c.lineWidth=Math.max(5,m*0.016);c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(cx+x*s,cy+y*s):c.moveTo(cx+x*s,cy+y*s));c.closePath();c.stroke();
-  let x=cx,y=cy;for(let i=0;i<K;i++){const q=co[i],a=TAU*q.f*tt+q.ph,rr=q.amp*s;if(rr>0.8){c.strokeStyle=rgba('ink',i<4?.4:.18);c.lineWidth=1.2;c.beginPath();c.arc(x,y,rr,0,TAU);c.stroke()}
-    const nx=x+rr*Math.cos(a),ny=y+rr*Math.sin(a);c.strokeStyle=rgba('ink',.55);c.beginPath();c.moveTo(x,y);c.lineTo(nx,ny);c.stroke();x=nx;y=ny}
-  c.fillStyle=P.ink;c.beginPath();c.arc(x,y,Math.max(5,m*0.011),0,TAU);c.fill();
-  c.fillStyle=P.mute;c.font=`500 ${Math.max(13,m*0.024)}px Instrument Sans,sans-serif`;c.textAlign='center';c.textBaseline='middle';
-  c.fillText(mm<0.5?'0 · shunya':'∞ · anant',cx,cy+s*1.35);
-  S.forEach((st,i)=>{const [bx,by]=pos[i],hot=this.hot===i,rr=r*(hot?1.08:1);
-    c.save();c.beginPath();c.arc(bx,by,rr,0,TAU);c.fillStyle=st.bg;c.fill();c.clip();c.translate(bx-rr,by-rr);C[st.n](c,2*rr,2*rr,t,{...st.k,small:true});c.restore();
-    c.beginPath();c.arc(bx,by,rr,0,TAU);c.strokeStyle=hot?P.ink:rgba('ink',.25);c.lineWidth=hot?2.5:1;c.stroke();
-    c.fillStyle=P.ink;c.font=`600 ${Math.max(12,Math.min(14,m*0.026))}px Instrument Sans,sans-serif`;c.textBaseline='top';c.fillText(st.name,Math.min(W-60,Math.max(60,bx)),by+rr+6)});
-},
-tick(dt){this.t+=dt/1000;this.draw()},
-hit(e){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{r:rad,pos}=this.geo();return pos.findIndex(([x,y])=>Math.hypot(px-x,py-y)<rad*1.1)}};
-reg(o);
-cv.addEventListener('pointermove',e=>{if(!o.g)return;const h=o.hit(e);if(h!==o.hot){o.hot=h;cv.style.cursor=h>=0?'pointer':'default';if(!o.playing)o.draw()}});
-cv.addEventListener('pointerleave',()=>{o.hot=-1;cv.style.cursor='default'});
-cv.addEventListener('click',e=>{if(!o.g)return;const h=o.hit(e);if(h>=0)location.href=S[h].href});
-}
-</script>
+<script src="assets/js/stories.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
