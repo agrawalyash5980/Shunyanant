@@ -21,8 +21,8 @@ body{--story:var(--blue)}
 .side{display:flex;flex-direction:column;gap:14px;justify-content:center}
 </style>
 </head>
-<body>
-<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">The atoms of arithmetic</span><a href="pi.html">Back to the start: Chasing π →</a><span class="progress"></span></nav>
+<body data-story="primes">
+<nav class="bar gut" id="site-bar"></nav>
 
 <header class="hero t-paper gut">
   <div class="hero-in">
@@ -145,16 +145,13 @@ body{--story:var(--blue)}
   </div>
 </section>
 
-<section class="gut" style="padding-block:20px 48px">
-  <a class="next t-red" href="pi.html">
-    <div class="ct"><span>Read another</span><h2>Chasing π</h2><p>Four thousand years of people trying to pin down one number.</p></div>
-    <div class="fig" data-cover="pi"><canvas></canvas></div>
-  </a>
-</section>
+<section class="gut" id="site-next" style="padding-block:20px 48px"></section>
 <footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
 
 <script src="../assets/js/common.js"></script>
 <script src="../assets/js/covers.js"></script>
+<script src="../assets/js/stories.js"></script>
+<script src="../assets/js/site.js"></script>
 <script>
 {
 const {$,$$,TAU,reduce,P,rgba,fmt,fit,reg,playBtn,svgT}=MV;

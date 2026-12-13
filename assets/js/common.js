@@ -25,7 +25,7 @@ function retheme(){readP();for(const o of V){o.g=null;try{o.draw()}catch(e){}}}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
 const mo=new MutationObserver(retheme);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(document.fonts)document.fonts.ready.then(retheme);
-const pb=$('.progress');
-if(pb){const up=()=>{const h=document.documentElement;pb.style.transform=`scaleX(${Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1))})`};addEventListener('scroll',up,{passive:true});up()}
+const up=()=>{const pb=$('.progress');if(!pb)return;const h=document.documentElement;pb.style.transform=`scaleX(${Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1))})`};
+addEventListener('scroll',up,{passive:true});setTimeout(up,0);
 return {$,$$,TAU,reduce,PI_S,PI_LONG,E_S,P,A,arr,rgba,rgbaA,mixA,hl,fmt,fit,reg,playBtn,svgT,V};
 })();

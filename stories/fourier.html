@@ -15,8 +15,8 @@ body{--story:var(--blue)}
 .draw canvas{cursor:crosshair;touch-action:none}
 </style>
 </head>
-<body>
-<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">Drawing with circles</span><a href="sunflower.html">Next: The most irrational number →</a><span class="progress"></span></nav>
+<body data-story="fourier">
+<nav class="bar gut" id="site-bar"></nav>
 
 <header class="hero t-blue gut">
   <div class="hero-in">
@@ -150,16 +150,13 @@ body{--story:var(--blue)}
   </div>
 </section>
 
-<section class="gut" style="padding-block:20px 48px">
-  <a class="next t-yel" href="sunflower.html">
-    <div class="ct"><span>Next story</span><h2>The most irrational number</h2><p>Rabbits, ratios and a sunflower's packing problem.</p></div>
-    <div class="fig" data-cover="sunflower"><canvas></canvas></div>
-  </a>
-</section>
+<section class="gut" id="site-next" style="padding-block:20px 48px"></section>
 <footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
 
 <script src="../assets/js/common.js"></script>
 <script src="../assets/js/covers.js"></script>
+<script src="../assets/js/stories.js"></script>
+<script src="../assets/js/site.js"></script>
 <script>
 {
 const {$,$$,TAU,reduce,P,rgba,fit,reg,playBtn,svgT}=MV;

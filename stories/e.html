@@ -13,8 +13,8 @@ body{--story:var(--ink)}
 .eq{font:400 clamp(40px,7vw,72px)/1.1 'Libre Caslon Display',serif;text-align:center;margin:28px 0}
 </style>
 </head>
-<body>
-<nav class="bar gut"><a href="index.html">← All stories</a><span class="now">The bank that paid too much</span><a href="primes.html">Next: The atoms of arithmetic →</a><span class="progress" style="background:var(--red)"></span></nav>
+<body data-story="e">
+<nav class="bar gut" id="site-bar"></nav>
 
 <header class="hero t-ink gut">
   <div class="hero-in">
@@ -174,16 +174,13 @@ body{--story:var(--ink)}
   </div>
 </section>
 
-<section class="gut" style="padding-block:20px 48px">
-  <a class="next t-paper" href="primes.html">
-    <div class="ct"><span>Next story</span><h2>The atoms of arithmetic</h2><p>Primes look random one at a time. On spirals, patterns appear.</p></div>
-    <div class="fig" data-cover="primes"><canvas></canvas></div>
-  </a>
-</section>
+<section class="gut" id="site-next" style="padding-block:20px 48px"></section>
 <footer class="gut"><div style="max-width:1240px;margin:0 auto"><a href="index.html">All stories</a> · <a href="../index.html">Shunyanant home</a></div></footer>
 
 <script src="../assets/js/common.js"></script>
 <script src="../assets/js/covers.js"></script>
+<script src="../assets/js/stories.js"></script>
+<script src="../assets/js/site.js"></script>
 <script>
 {
 const {$,$$,TAU,reduce,E_S,P,rgba,hl,fmt,fit,reg,playBtn,svgT}=MV;
