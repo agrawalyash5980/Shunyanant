@@ -30,7 +30,7 @@ pi(c,W,H,t,k){
   c.beginPath();c.arc(cx,cy,R,0,TAU);c.strokeStyle=k.fg;c.lineWidth=4;c.stroke();
   c.beginPath();for(let i=0;i<n;i++){const a=off+TAU*i/n;i?c.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a)):c.moveTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}c.closePath();
   c.globalAlpha=0.22;c.fillStyle=k.fg;c.fill();c.globalAlpha=1;c.lineWidth=2;c.stroke();
-  c.font=`600 ${Math.max(14,m*0.035)}px Instrument Sans,sans-serif`;c.fillStyle=k.fg;if(!k.small)c.fillText(`${n} sides`,cx,cy);
+  c.font=`600 ${Math.max(14,m*0.035)}px Instrument Sans,sans-serif`;c.fillStyle=k.fg;c.fillText(`${n} sides`,cx,cy);
 },
 fourier(c,W,H,t,k){
   if(!fc)fc=dft(resample(norm(shapes.pi()),128));
@@ -55,23 +55,8 @@ e(c,W,H,t,k){
   st(n);c.globalAlpha=1;c.strokeStyle=k.c1;c.lineWidth=4;c.stroke();
   c.beginPath();for(let i=0;i<=80;i++){const u=i/80;i?c.lineTo(X(u),Y(Math.exp(u))):c.moveTo(X(u),Y(1))}c.setLineDash([8,7]);c.strokeStyle=k.c2;c.lineWidth=3;c.stroke();c.setLineDash([]);
   const v=Math.pow(1+1/n,n),fs=Math.max(15,Math.min(W,H)*0.055);
-  if(k.small)return;
   c.fillStyle=k.fg;c.font=`${fs}px JetBrains Mono,monospace`;c.textAlign='left';c.textBaseline='alphabetic';
   c.fillText(`(1 + 1/${n})^${n}`,m.l,m.t*0.62);c.font=`700 ${fs}px JetBrains Mono,monospace`;c.fillText(`= ${v.toFixed(5)}`,m.l,m.t*0.62+fs*1.25);
-},
-spiro(c,W,H,t,k){
-  /* default cover: a hypotrochoid whose shape is seeded by the story id, with the story's symbol at its heart */
-  const st=k.story||{},key=String(st.id||st.title||'shunyanant');let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
-  const rnd=()=>{h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return ((h^=h>>>16)>>>0)/4294967296};
-  const q=3+Math.floor(rnd()*7);let p=1+Math.floor(rnd()*(q-1));const g=(a,b)=>b?g(b,a%b):a;while(g(p,q)!==1)p=p%(q-1)+1;
-  const r=p/q,d=r*(0.45+rnd()*0.5),ext=(1-r)+d,sc=Math.min(W,H)*0.42/ext,cx=W/2,cy=H/2,turns=TAU*p,steps=Math.max(400,p*260);
-  const pt=th=>[cx+sc*((1-r)*Math.cos(th)+d*Math.cos((1-r)/r*th)),cy+sc*((1-r)*Math.sin(th)-d*Math.sin((1-r)/r*th))];
-  const cyc=(t*0.12)%1.25,done=Math.min(1,cyc);
-  c.lineJoin='round';c.lineCap='round';
-  c.globalAlpha=0.16;c.strokeStyle=k.fg;c.lineWidth=1.2;c.beginPath();for(let i=0;i<=steps;i++){const [x,y]=pt(turns*i/steps);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
-  c.globalAlpha=1;c.strokeStyle=k.c1;c.lineWidth=Math.max(2,Math.min(W,H)*0.008);c.beginPath();const n=Math.floor(steps*done);for(let i=0;i<=n;i++){const [x,y]=pt(turns*i/steps);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
-  const [px,py]=pt(turns*done);c.fillStyle=k.c2;c.beginPath();c.arc(px,py,Math.max(3,Math.min(W,H)*0.014),0,TAU);c.fill();
-  if(st.symbol){c.fillStyle=k.fg;c.font=`400 ${Math.min(W,H)*(k.small?0.42:0.26)}px Libre Caslon Display,Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(st.symbol,cx,cy)}
 },
 primes(c,W,H,t,k){
   if(!cp)cp=MV.sieve(200000).primes;
@@ -79,10 +64,9 @@ primes(c,W,H,t,k){
   for(const p of cp){if(p>z)break;c.fillStyle=p%6===1?k.c1:p%6===5?k.c2:k.fg;c.fillRect(cx+p*Math.cos(p)*kk-d/2,cy-p*Math.sin(p)*kk-d/2,d,d)}
 }};
 MV.covers=C;
-const STILL={pi:15.5,fourier:9.4,sunflower:3,e:10,primes:9,spiro:6};
-MV.cover=(box,name,story)=>{if(!C[name])name='spiro';const cv=box.querySelector('canvas');const o={box,playing:!reduce,t:reduce?STILL[name]:0,
+const STILL={pi:15.5,fourier:9.4,sunflower:3,e:10,primes:9};
+MV.cover=(box,name,story)=>{if(!C[name])return;const cv=box.querySelector('canvas');const o={box,playing:!reduce,t:reduce?STILL[name]:0,
   draw(){const g=this.g||(this.g=fit(cv)),s=getComputedStyle(box),k={fg:s.color,c1:s.getPropertyValue('--c1').trim()||s.color,c2:s.getPropertyValue('--c2').trim()||s.color,story};g.c.clearRect(0,0,g.W,g.H);if(g.W<24||g.H<24)return;g.c.save();C[name](g.c,g.W,g.H,this.t,k);g.c.restore()},
   tick(dt){this.t+=dt/1000;this.draw()}};return reg(o)};
-/* data-cover="auto" is filled in by site.js from the story registry */
-$$('[data-cover]').forEach(b=>{if(b.dataset.cover!=='auto')MV.cover(b,b.dataset.cover)});
+$$('[data-cover]').forEach(b=>MV.cover(b,b.dataset.cover));
 })();
