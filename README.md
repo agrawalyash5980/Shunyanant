@@ -11,7 +11,7 @@ A story needs three things: its page in `stories/<id>.html` with `<body data-sto
 ## How the site is put together
 
 ```
-index.html                Home: the Shunyanant masthead and the zero-to-infinity spiral
+index.html                Home: the living letters and the dive into the number line
 stories/
   index.html              Library: every story, with search and topic filters
   pi.html  fourier.html  sunflower.html  e.html  primes.html
@@ -19,16 +19,19 @@ assets/
   css/common.css          Colours, type, layout; light and dark themes
   js/common.js            Helpers: canvas sizing, animation loop, theme colours, play buttons
   js/covers.js            Animated cover drawings for each story
-  js/home.js              The home page spiral
+  js/home.js              The home page: living letters and the number-line dive
   js/stories.js           The story list: the only place stories are listed
   js/site.js              Builds the library and story navigation from that list
 ```
 
 Story pages and the library load `common.js`, `covers.js`, `stories.js` and `site.js`, in that order. The home page loads only `common.js` and `home.js`.
 
-### The home page spiral
+### The home page
 
-The home page lays the numbers from 0 towards ∞ along a logarithmic spiral. A number *x* sits at turn log₁₀ *x*, so every turn is ten times bigger than the last and 1, 10, 100 … all point straight up. Its distance from the centre grows by a fixed factor per turn, so the numbers you have passed wind into the zero at the centre while bigger ones arrive from the edge. Landmarks such as π, 1729, Avogadro's number and a googol are listed in the `LM` array in `assets/js/home.js`; add one with its value, label and a short note.
+The home page has its own look and doesn't load the shared stylesheet or the story list. `assets/js/home.js` draws two things:
+
+- **Living letters.** Each letter of SHUNYANANT is drawn from a real curve: a sine wave, a parabola, a logistic curve, a bell curve, a catenary and so on. Dragging a letter changes the curve's parameter and shows its equation; a damped spring pulls it back. The letters are defined in the `DEF` table.
+- **The dive.** Scrolling zooms into the number line toward π, from a view 10 wide to one 10⁻¹² wide. Dots above the line are the simplest fractions in view, ordered by denominator, with simpler fractions drawn taller (Thomae's function). Captions are the `.cap` paragraphs in `index.html`; each `data-at` is the depth (log₁₀ of the view width) where it appears.
 
 ## Commit messages
 
